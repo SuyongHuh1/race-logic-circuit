@@ -41,7 +41,7 @@ Tested with Python 3.13, numpy 2.5, scipy 1.18, scikit-learn 1.9, numba 0.68.
 
 ## Where each result comes from
 
-Validation/development numbers unless marked *test*. Each test set was used once per model specification.
+Validation/development numbers unless marked *test*. Each test set was evaluated once per model specification (see Methods for the earlier specification evaluated on the digits and MNIST test sets).
 
 ### Main text
 
@@ -51,7 +51,7 @@ Validation/development numbers unless marked *test*. Each test set was used once
 | Mean token = smoothed gradient (Fig. 2a) | `theory/a3_check.py`, `theory/lib.py` | `theory/a3_check.out`, `theory/a3_rows.json` |
 | Exact vs heuristic credit (Fig. 2b,c; K1) | `v3/k1.sh`, `v3/k1b.sh`, `v3/k1m.sh` (env `CRED=0/3/4/5` in `fasthw_q15.py`, `fasthw_s2.py`) | `v3/k1_*.jsonl` |
 | CMA-ES / SPSA (Fig. 2b; B6) | `v3/k2_b6.py`, `v3/k2_rest.sh` | `v3/k2_b6.jsonl`, `v3/k2_b6grid.jsonl` |
-| Ablations (Fig. 2d) | `v3/s5v3.py r1` via `v3/s5v3.sh` | `v3/s5v3_r1.jsonl` |
+| Ablations (Fig. 2d) | `v3/s5v3.py r1` via `v3/s5v3.sh`; no sleep: `v3/s3d21.py dH_noS` (`v3/v7.sh`) | `v3/s5v3_r1.jsonl`, `v3/v7_dH_noS.jsonl` |
 | Final configurations | `v3/s3d21.py` (digits `dH_base`, v1.5 `dfin`), `v3/s3m21.py` (MNIST `mV3p_nR`), `v3/st2v21.py` (truth tables `H_base`) | digits `dH_base`: `v3/hw3_d.jsonl`, `v3/k1_d0.jsonl` (bit-identical to the `dV3p_nR` rows of `v3/s3d21.jsonl`); `v3/s3m21.jsonl`, `v3/st2v21*.jsonl` |
 | Hardware approximations, unified accumulator width | `v3/hw3.sh`, `v3/hw3b.sh`; MNIST `mH_acc2` in `v3/s3m21.py` | `v3/hw3_*.jsonl`, `v3/s3m21.jsonl` (`mH_acc2` vs `mV3p_nR`) |
 | Accumulator / sleep bit widths (R13) | `v3/k2_r13.py`, `v3/k2_r13.sh` | `v3/k2_r13.jsonl` |
@@ -65,28 +65,28 @@ Validation/development numbers unless marked *test*. Each test set was used once
 | Fig. 3 (circuit forms on board dv3s1) | `v3/k2_fig.py` | `r6_data_v3.json`, `r6b_v3.json` |
 | One-shot tests (truth tables 330/330) | `v3/test30.sh` | `v3/test30.jsonl` |
 | One-shot tests (digits, MNIST; MNIST re-evaluated on the official test file, V8) | `v3/test_v3.py`, `v3/s7_mfinals.py`, `v3/v8.sh` | `v3/test_v3.json` (faulty-copy values: `v3/test_v3_dupcopy.json`) |
-| Same-budget baselines (Table 3) | `r2_baselines.py`, `r10_diag.py`, `v3/test_v3.py` | `r2_results.json` (faulty-copy values: `r2_results_dupcopy.json`), `r10_diag.json`, `v3/test_v3.json` |
-| Scale curve and MLP (Fig. 4b) | `v3/k3_m.py`, `v3/k3c.sh`, `v3/k3_mlp.py` | `v3/k3_scale.jsonl`, `v3/k3_mlp.jsonl` |
-| Ensembles, H4 (Fig. 4c), large-system Jaccard | `v3/ext.py`, `v3/ext_mlp2.py`, `v3/h4.sh`, `v3/h4_an.py`, `v3/ext_ens_an.py`, `v3/s5_r10m_v3.py` (v3.0 boards, pair-vote and margin-sum decisions; `v3/s5_r10m.py` is the v1.x version) | `v3/h4_rows.json`, `v3/ext.out`, `v3/s5_r10m_v3.json` |
+| Parameter-matched baselines (Table 2) | `r2_baselines.py`, `r10_diag.py`, `v3/test_v3.py` | `r2_results.json` (faulty-copy values: `r2_results_dupcopy.json`), `r10_diag.json`, `v3/test_v3.json` |
+| Scale curve and MLP (Fig. 5b) | `v3/k3_m.py`, `v3/k3c.sh`, `v3/k3_mlp.py` | `v3/k3_scale.jsonl`, `v3/k3_mlp.jsonl` |
+| Ensembles, H4, large-system Jaccard (SI) | `v3/ext.py`, `v3/ext_mlp2.py`, `v3/h4.sh`, `v3/h4_an.py`, `v3/ext_ens_an.py`, `v3/s5_r10m_v3.py` (v3.0 boards, pair-vote and margin-sum decisions; `v3/s5_r10m.py` is the v1.x version) | `v3/h4_rows.json`, `v3/ext.out`, `v3/s5_r10m_v3.json` |
 | N-MNIST v1.5 reference (V9) | `nm/v9.sh` (`NM_VER=v15 nm/nm_run.py`), `nm/v9_an.py` | `nm/v15_test.jsonl`, `nm/v9_an.json` |
 | N-MNIST and complementary rail | `nm/parse.py`, `nm/nm_run.py`, `nm/nm_mlp.py`, `nm/val.sh`, `nm/final.sh`, `nm/e4.sh`, `nm/nm_stats.py` (input statistics, unfired first-layer cells) | `nm/val.jsonl`, `nm/test.jsonl` (rows carry validation and `test_*` values), `nm/mlp_*.jsonl`, `nm/nm_stats.json` |
-| Certified robustness (Fig. 5a) | `v3/x1q.py`, `v3/x1q.sh` | `v3/x1q.jsonl` |
-| Faults and one-shot drift (Fig. 5b) | `v3/s5v3.py fault` | `v3/s5v3_fault.jsonl` |
+| Certified robustness (Fig. 6a) | `v3/x1q.py`, `v3/x1q.sh` | `v3/x1q.jsonl` |
+| Faults and one-shot drift (Fig. 6b) | `v3/s5v3.py fault` | `v3/s5v3_fault.jsonl` |
 | Fault-recovery board | `v3/v3_fboard.py`, `v3/cmp_fault.py` | `fpga_runs/dv3f1/` (`dump_fault.txt`) |
-| Continuous drift (Fig. 5c) | `v3/k2_drift.py` | `v3/k2_drift.jsonl` |
-| Delay-line characterisation (Fig. 6a) | `dl_an.py`, `fpga_runs/run_dl.tcl` | `dl_taps.npy`, `fpga_runs/dl1/` |
+| Continuous drift (Fig. 6c) | `v3/k2_drift.py` | `v3/k2_drift.jsonl` |
+| Delay-line characterisation (Fig. 4a) | `dl_an.py`, `fpga_runs/run_dl.tcl` | `dl_taps.npy`, `fpga_runs/dl1/` |
 | Latch decision width | `b0_an.py`, `fpga_runs/run_b0.tcl` | `b0_res.json`, `fpga_runs/b0/` |
 | N-MNIST boards (30,960/30,960; V10) | `nm/nm_board.py` (simulator, `NE_T=0/1024`), `nm/nm_mkboard.py` (projects; raw-input path in `gen_p2.py`), `nm/nm_rtlcheck.py` + `nm/nm_rtlcmp.py` (Icarus, first 37 frames), `fpga_runs/run_nmv3.bat`, `run_nmv3b.bat` + `run_ovr_resume.tcl` (resume after a JTAG drop), `v3/cmp_ovr.py` | `nm/nb_*.npz`, `nm/nm_rtlcmp.out`, `fpga_runs/nmv3s101..103/dump.txt`, `nm/nmboard_cmp.txt` |
-| Truth-table same-budget MLP (Table 3; V10) | `v3/ttmlp.py` (dev grid, then test once) | `v3/ttmlp_dev.jsonl`, `v3/ttmlp_test.jsonl` |
+| Truth-table parameter-matched MLP (Table 1; V10) | `v3/ttmlp.py` (dev grid, then test once) | `v3/ttmlp_dev.jsonl`, `v3/ttmlp_test.jsonl` |
 | Filled table cells (V10): certification δ=5/6, hardware rows (digits Q4, saturation 4/6, real-valued delays `RRES=16`; truth-table KS 3/4, saturation 8/10, accumulator 1/4), MNIST PA credit | `v3/v10.sh` (`v3/x1a.py`, `v3/s3d21.py`, `v3/v10_t.sh`, `v3/v10_m3.sh`), gate for the new `RRES`/`NE_T` code paths: `v3/v10_gate.py` | `v3/x1a.jsonl`, `v3/v10_hw_*.jsonl`, `v3/k1_m3.jsonl`, `v3/v10_gate.out` |
 | Physical learning B1-N (v3.0) | `gen_phys.py`, `phys_ref.py`, `fpga_runs/run_b1nv3.tcl`, `v3/b1nv3_an.py` | `fpga_runs/b1nv3.txt`, `v3/b1nv3.json` |
 | Physical v3.0 board, 84/84 | `fpga_runs/run_pv3.tcl`, `v3/pv3_an.py` | `fpga_runs/pv3_ph{p,x}.txt`, `v3/pv3_res.json` |
 | Physical faults B1-F | `v3/b1f_setup.py`, `v3/b1f_simcheck.py`, `v3/b1f_an.py`, `fpga_runs/run_b1f.tcl` | `fpga_runs/b1f.txt`, `v3/b1f_*.json` |
-| Heat B1-H (Fig. 6b) | `fpga_runs/run_b1h2.tcl`, `run_b1hl3.tcl`, `v3/b1h_an.py`, `v3/b1hl_an.py`; ambient run phh1 and heater ALMs: `v3/pc_evidence/pc_evidence.py` | `v3/b1h_phh2.json`, `v3/b1hl_phl3.json`, `v3/pc_evidence/pc_evidence.json` |
-| Placement transfer (v3.0 physical) | `fpga_runs/run_pv3.tcl`, `v3/pv3_an.py` | `v3/pv3_res.json`, `v3/pv3_res_v5.txt` |
+| Heat B1-H (Fig. 4c) | `fpga_runs/run_b1h2.tcl`, `run_b1hl3.tcl`, `v3/b1h_an.py`, `v3/b1hl_an.py`; ambient run phh1 and heater ALMs: `v3/pc_evidence/pc_evidence.py` | `v3/b1h_phh2.json`, `v3/b1hl_phl3.json`, `v3/pc_evidence/pc_evidence.json` |
+| Placement transfer (v3.0 physical; Fig. 4b) | `fpga_runs/run_pv3.tcl`, `v3/pv3_an.py` | `v3/pv3_res.json`, `v3/pv3_res_v5.txt` |
 | Translation invariance | `v3/mbv3.py` | `v3/mbv3.json` |
 | Cable delay / multi-board simulation | `v3/b2s.py`, `v3/b3s.py` | `v3/b2s*.jsonl`, `v3/b3s.jsonl` |
-| Device levels, latch window (Fig. 6c,d) | `v3/k2_phys.py`, `v3/k2_phys.sh` | `v3/k2_phys.jsonl` |
+| Device levels, latch window (Fig. 4d,e) | `v3/k2_phys.py`, `v3/k2_phys.sh` | `v3/k2_phys.jsonl` |
 | Measured taps, local wiring | `v3/s5v3.py x3`, `v3/s5v3.py loc` | `v3/s5v3_x3.jsonl`, `v3/s5v3_loc.jsonl` |
 | Resources and timing (Methods), ALM per physical edge, digits board utilisation | Quartus Prime Lite 20.1 fit/timing reports collected from the lab PC; `v3/pc_evidence/pc_evidence.py` | `v3/pc_evidence/quartus/*/`, `v3/pc_evidence/pc_evidence.json` |
 | v1.5 boards: XOR seeds 3, 4 not solved; B1-N v1.5 87/100, XOR 107 µs | `v3/pc_evidence/check_v15_xor.py`, `v3/pc_evidence/b1n15_an.py` | `v3/pc_evidence/xor*v15/`, `v3/pc_evidence/v15_xor_board.json`, `v3/b1n15.json` |
