@@ -1,0 +1,42 @@
+{
+ "xor0v15": {
+  "TOT": 250,
+  "match": 250,
+  "hits": 4,
+  "N": 4,
+  "stop_ep": 5,
+  "solved": true
+ },
+ "xor1v15": {
+  "TOT": 250,
+  "match": 250,
+  "hits": 4,
+  "N": 4,
+  "stop_ep": 25,
+  "solved": true
+ },
+ "xor2v15": {
+  "TOT": 250,
+  "match": 250,
+  "hits": 4,
+  "N": 4,
+  "stop_ep": 20,
+  "solved": true
+ },
+ "xor3v15": {
+  "TOT": 250,
+  "match": 250,
+  "hits": 2,
+  "N": 4,
+  "stop_ep": 5999,
+  "solved": false
+ },
+ "xor4v15": {
+  "TOT": 250,
+  "match": 250,
+  "hits": 3,
+  "N": 4,
+  "stop_ep": 5999,
+  "solved": false
+ }
+}

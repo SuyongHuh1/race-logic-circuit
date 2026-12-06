@@ -1,0 +1,24 @@
+r13 k2_acc1 21:30
+r13 k2_acc2 21:32
+r13 k2_acc3 21:33
+r13 k2_acc4 21:34
+r13 k2_ks3 21:35
+r13 k2_ks4 21:37
+r13 k2_ks6 21:38
+R13DONE
+a 64 21:39
+a 32 21:40
+a 16 21:40
+a 8 21:41
+b 0 21:42
+b 500 21:43
+b 1000 21:44
+b 2000 21:44
+b 4000 21:45
+PHYSDONE
+b6 grid best 128 1.0 21:47
+b6 done 21:48
+drift done 21:49
+ALLK2
+fig done 21:49
+FIGDONE

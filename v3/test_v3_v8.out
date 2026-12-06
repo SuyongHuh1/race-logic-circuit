@@ -1,0 +1,14 @@
+digits {"v3": {"test": [0.908, 0.902, 0.906, 0.908, 0.918], "val": [0.9413919413919414, 0.9377289377289377, 0.9340659340659341, 0.945054945054945, 0.9377289377289377], "test_mean": 0.9084, "test_std": 0.0058991524815010556, "val_mean": 0.9391941391941392}, "v15": {"test": [0.91, 0.898, 0.91, 0.898, 0.914], "val": [0.9377289377289377, 0.9377289377289377, 0.9743589743589743, 0.9340659340659341, 0.9377289377289377], "test_mean": 0.906, "test_std": 0.00748331477354789, "val_mean": 0.9443223443223443}, "v3_minus_v15": {"mean": 0.24, "lo": -0.449, "hi": 0.929, "p": 0.38830897227566386}}
+v3 {'seed': 1, 'src': 'sim', 'test': {'tie_low': 0.9076, 'margin_sum': 0.9184}, 'val': {'tie_low': 0.9068, 'margin_sum': 0.9235}}
+v3 {'seed': 2, 'src': 'sim', 'test': {'tie_low': 0.8883, 'margin_sum': 0.9037}, 'val': {'tie_low': 0.8966, 'margin_sum': 0.9117}}
+v3 {'seed': 3, 'src': 'sim', 'test': {'tie_low': 0.8949, 'margin_sum': 0.9106}, 'val': {'tie_low': 0.903, 'margin_sum': 0.9214}}
+v3 {'seed': 101, 'src': 'board', 'test': {'tie_low': 0.9045, 'margin_sum': 0.9143}, 'val': {'tie_low': 0.9068, 'margin_sum': 0.9204}}
+v3 {'seed': 102, 'src': 'board', 'test': {'tie_low': 0.9116, 'margin_sum': 0.9216}, 'val': {'tie_low': 0.9169, 'margin_sum': 0.9298}}
+v3 {'seed': 103, 'src': 'board', 'test': {'tie_low': 0.8946, 'margin_sum': 0.9097}, 'val': {'tie_low': 0.8942, 'margin_sum': 0.9113}}
+v15 {'seed': 1, 'src': 'board', 'test': {'tie_low': 0.9017, 'margin_sum': 0.9148}, 'val': {'tie_low': 0.9064, 'margin_sum': 0.9242}}
+v15 {'seed': 2, 'src': 'board', 'test': {'tie_low': 0.894, 'margin_sum': 0.9078}, 'val': {'tie_low': 0.8999, 'margin_sum': 0.9142}}
+v15 {'seed': 3, 'src': 'board', 'test': {'tie_low': 0.898, 'margin_sum': 0.9162}, 'val': {'tie_low': 0.9089, 'margin_sum': 0.9235}}
+v15 {'seed': 101, 'src': 'sim', 'test': {'tie_low': 0.8971, 'margin_sum': 0.9107}, 'val': {'tie_low': 0.902, 'margin_sum': 0.9162}}
+v15 {'seed': 102, 'src': 'sim', 'test': {'tie_low': 0.9057, 'margin_sum': 0.9173}, 'val': {'tie_low': 0.9132, 'margin_sum': 0.9273}}
+v15 {'seed': 103, 'src': 'sim', 'test': {'tie_low': 0.8905, 'margin_sum': 0.9088}, 'val': {'tie_low': 0.8977, 'margin_sum': 0.9093}}
+MLP 0.9525714285714285 0.8823714285714285

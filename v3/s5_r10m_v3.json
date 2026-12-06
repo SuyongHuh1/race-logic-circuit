@@ -1,0 +1,1 @@
+{"race": {"single": [0.9204, 0.9298, 0.9113], "err_jaccard": 0.457, "vote3": 0.9306, "soft3": 0.9357}, "race_pairvote": {"single": [0.9068, 0.9169, 0.8942], "err_jaccard": 0.442, "vote3": 0.9186, "soft3": 0.9357}, "mlp": {"single": [0.9497, 0.9474, 0.9547], "err_jaccard": 0.5, "vote3": 0.9555, "soft3": 0.9577}}

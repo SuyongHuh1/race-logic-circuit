@@ -1,0 +1,12 @@
+{
+ "result": "v3/meth_v3.jsonl",
+ "cmd": "for t in xor parity3; for s in 0..29: python3 v3/meth_v3.py t s",
+ "files": {
+  "v3/meth_v3.py": "6f0c1e4ba628bddebad4693f0d64ad7a0b9c60c0728b2fdf6e1238b655fa4ddf",
+  "golden.py": "a1ade2ecd089834c3f928f6a76e3e3192f734de9726039a9dc85620f00a13cda",
+  "gen_phys.py": "5184010ec48f6ca02195f047ca017b1e5107dc9a5934b70647c7c2bdaad9d115",
+  "racesim.py": "c11e3b4d4d588015605bfca3d68269efcc5c339e84ca4751b968a44b04d247c5",
+  "dl_taps.npy": "ff83e12966cec708ea092177140e010c598e5f1220eeef80bb64ec337d523ae2"
+ },
+ "result_sha256": "cd33ad9680a3bf26b53a63bc33b1186892f6a0ebd8b0814f2c0ab38c9f2c4133"
+}

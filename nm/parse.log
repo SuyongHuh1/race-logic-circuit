@@ -1,0 +1,11 @@
+test Test.zip 10000
+train train_0.zip 5923
+train train_1.zip 12665
+train train_2.zip 18623
+train train_3.zip 24754
+train train_4.zip 30596
+train train_5.zip 36017
+train train_6.zip 41935
+train train_7.zip 48200
+train train_8.zip 54051
+train train_9.zip 60000

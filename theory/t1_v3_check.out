@@ -1,0 +1,17 @@
+tt_xor             cont {"frames": 80, "pairs": 40000, "agree": 40000, "fd_nonbinary": 0, "mismatch_with_cause_change": 0, "mismatch_without": 0, "edges": 250, "outputs": 2}
+tt_xor             int1 {"frames": 80, "pairs": 40000, "agree": 39976, "fd_nonbinary": 0, "mismatch_with_cause_change": 24, "mismatch_without": 0, "edges": 250, "outputs": 2}
+tt_xor             int31 {"frames": 80, "pairs": 40000, "agree": 39948, "fd_nonbinary": 0, "mismatch_with_cause_change": 52, "mismatch_without": 0, "edges": 250, "outputs": 2}
+tt_parity3         cont {"frames": 80, "pairs": 59200, "agree": 59200, "fd_nonbinary": 0, "mismatch_with_cause_change": 0, "mismatch_without": 0, "edges": 370, "outputs": 2}
+tt_parity3         int1 {"frames": 80, "pairs": 59200, "agree": 59019, "fd_nonbinary": 0, "mismatch_with_cause_change": 181, "mismatch_without": 0, "edges": 370, "outputs": 2}
+tt_parity3         int31 {"frames": 80, "pairs": 59200, "agree": 59091, "fd_nonbinary": 0, "mismatch_with_cause_change": 109, "mismatch_without": 0, "edges": 370, "outputs": 2}
+digits_init        cont {"frames": 20, "pairs": 432000, "agree": 432000, "fd_nonbinary": 0, "mismatch_with_cause_change": 0, "mismatch_without": 0, "edges": 1080, "outputs": 20}
+digits_init        int1 {"frames": 20, "pairs": 432000, "agree": 431701, "fd_nonbinary": 0, "mismatch_with_cause_change": 299, "mismatch_without": 0, "edges": 1080, "outputs": 20}
+digits_init        int31 {"frames": 20, "pairs": 432000, "agree": 431692, "fd_nonbinary": 0, "mismatch_with_cause_change": 308, "mismatch_without": 0, "edges": 1080, "outputs": 20}
+digits_dv3s1       cont {"frames": 20, "pairs": 432000, "agree": 432000, "fd_nonbinary": 0, "mismatch_with_cause_change": 0, "mismatch_without": 0, "edges": 1080, "outputs": 20}
+digits_dv3s1       int1 {"frames": 20, "pairs": 432000, "agree": 431910, "fd_nonbinary": 0, "mismatch_with_cause_change": 90, "mismatch_without": 0, "edges": 1080, "outputs": 20}
+digits_dv3s1       int31 {"frames": 20, "pairs": 432000, "agree": 431889, "fd_nonbinary": 0, "mismatch_with_cause_change": 111, "mismatch_without": 0, "edges": 1080, "outputs": 20}
+mnist_class_init   cont {"frames": 20, "pairs": 330240, "agree": 330240, "fd_nonbinary": 0, "mismatch_with_cause_change": 0, "mismatch_without": 0, "edges": 1032, "outputs": 16}
+mnist_class_init   int1 {"frames": 20, "pairs": 330240, "agree": 329992, "fd_nonbinary": 0, "mismatch_with_cause_change": 248, "mismatch_without": 0, "edges": 1032, "outputs": 16}
+mnist_class_init   int31 {"frames": 20, "pairs": 330240, "agree": 329993, "fd_nonbinary": 0, "mismatch_with_cause_change": 247, "mismatch_without": 0, "edges": 1032, "outputs": 16}
+CONT total pairs 1293440 agree 1293440 fd_nonbinary 0
+INT total pairs 2586880 agree 2585211 mismatch_with_cause_change 1669 mismatch_without 0

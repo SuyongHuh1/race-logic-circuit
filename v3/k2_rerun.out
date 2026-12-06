@@ -1,0 +1,9 @@
+init val 0.117 top90 315 used 665 jacc 0.153
+ep1 val 0.429 top90 316 used 696 jacc 0.143
+ep3 val 0.586 top90 307 used 690 jacc 0.142
+ep10 val 0.780 top90 294 used 660 jacc 0.108
+ep30 val 0.875 top90 275 used 630 jacc 0.118
+ep100 val 0.901 top90 236 used 551 jacc 0.119
+ep300 val 0.934 top90 221 used 509 jacc 0.107
+ep1000 val 0.941 top90 203 used 458 jacc 0.088
+r6b 224 7 0.11721611721611722 0.9413919413919414

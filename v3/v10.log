@@ -1,0 +1,44 @@
+A5sim 19:30
+A1 19:33
+dH_Q4 19:35
+dH_scap4 19:36
+dH_scap6 19:38
+dH_real 19:42
+H_ks3 19:43
+H_ks4 19:45
+H_scap8 19:46
+H_scap10 19:48
+H_acc1 20:16
+H_acc4 20:18
+TDONE
+A4dev 20:18
+A4 lr 0.003
+A4test 20:18
+dH_base 15 rows checked
+dfin 15 rows checked
+Traceback (most recent call last):
+  File "v3/v10_gate.py", line 13, in <module>
+    A = rows('v3/s3m21.jsonl', 'mV3p_nR'); B = rows('v3/v10_gate_m.jsonl', 'mV3p_nR')
+  File "v3/v10_gate.py", line 4, in rows
+    return {r[key]: r for r in (json.loads(l) for l in open(f) if l.strip()) if r['c'] == c}
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "v3/v10_gate.py", line 4, in <genexpr>
+    return {r[key]: r for r in (json.loads(l) for l in open(f) if l.strip()) if r['c'] == c}
+                                ~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+Mgate 20:21
+m3 101 20:30
+m3 102 20:39
+m3 103 20:47
+m3 104 20:55
+m3 105 21:03
+m3 106 21:12
+ALLDONE

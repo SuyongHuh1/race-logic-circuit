@@ -1,0 +1,202 @@
+{
+ "pqp1_1": {
+  "n": 10,
+  "stopped": 10,
+  "robust": 10,
+  "ep_med": 10.0,
+  "ep_rng": [
+   5,
+   10
+  ],
+  "us_med": 169.99,
+  "strict_acc": 1.0,
+  "flips": 0,
+  "evals": 48080,
+  "control": [
+   0.625,
+   0.625,
+   0.625
+  ],
+  "allfire": true
+ },
+ "pqp2_1": {
+  "n": 10,
+  "stopped": 10,
+  "robust": 10,
+  "ep_med": 35.0,
+  "ep_rng": [
+   25,
+   50
+  ],
+  "us_med": 481.13,
+  "strict_acc": 1.0,
+  "flips": 0,
+  "evals": 48080,
+  "control": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "allfire": true
+ },
+ "pqp3_1": {
+  "n": 10,
+  "stopped": 10,
+  "robust": 10,
+  "ep_med": 25.0,
+  "ep_rng": [
+   15,
+   40
+  ],
+  "us_med": 473.73,
+  "strict_acc": 1.0,
+  "flips": 0,
+  "evals": 48080,
+  "control": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "allfire": true
+ },
+ "pqp4_1": {
+  "n": 10,
+  "stopped": 10,
+  "robust": 10,
+  "ep_med": 32.5,
+  "ep_rng": [
+   20,
+   40
+  ],
+  "us_med": 406.8,
+  "strict_acc": 1.0,
+  "flips": 0,
+  "evals": 48080,
+  "control": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "allfire": true
+ },
+ "pqp5_1": {
+  "n": 10,
+  "stopped": 10,
+  "robust": 8,
+  "ep_med": 50.0,
+  "ep_rng": [
+   20,
+   295
+  ],
+  "us_med": 710.77,
+  "strict_acc": 0.975,
+  "flips": 1202,
+  "evals": 48080,
+  "control": [
+   0.625,
+   0.625,
+   0.625
+  ],
+  "allfire": true
+ },
+ "pqx1_1": {
+  "n": 10,
+  "stopped": 10,
+  "robust": 10,
+  "ep_med": 40.0,
+  "ep_rng": [
+   20,
+   215
+  ],
+  "us_med": 325.71000000000004,
+  "strict_acc": 1.0,
+  "flips": 0,
+  "evals": 24040,
+  "control": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "allfire": true
+ },
+ "pqx2_1": {
+  "n": 10,
+  "stopped": 10,
+  "robust": 10,
+  "ep_med": 40.0,
+  "ep_rng": [
+   20,
+   60
+  ],
+  "us_med": 314.3,
+  "strict_acc": 1.0,
+  "flips": 0,
+  "evals": 24040,
+  "control": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "allfire": true
+ },
+ "pqx3_1": {
+  "n": 10,
+  "stopped": 10,
+  "robust": 5,
+  "ep_med": 27.5,
+  "ep_rng": [
+   20,
+   55
+  ],
+  "us_med": 227.09,
+  "strict_acc": 0.875,
+  "flips": 3005,
+  "evals": 24040,
+  "control": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "allfire": true
+ },
+ "pqx4_1": {
+  "n": 10,
+  "stopped": 10,
+  "robust": 10,
+  "ep_med": 35.0,
+  "ep_rng": [
+   10,
+   60
+  ],
+  "us_med": 296.76,
+  "strict_acc": 1.0,
+  "flips": 0,
+  "evals": 24040,
+  "control": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "allfire": true
+ },
+ "pqx5_1": {
+  "n": 10,
+  "stopped": 10,
+  "robust": 10,
+  "ep_med": 40.0,
+  "ep_rng": [
+   25,
+   585
+  ],
+  "us_med": 355.71000000000004,
+  "strict_acc": 1.0,
+  "flips": 0,
+  "evals": 24040,
+  "control": [
+   0.75,
+   0.75,
+   0.75
+  ],
+  "allfire": true
+ }
+}

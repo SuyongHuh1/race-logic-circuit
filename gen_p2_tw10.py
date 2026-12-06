@@ -1,0 +1,173 @@
+"""P2: generate the self-training top (cells + token trees + controller +
+pattern ROM), simulate a full training run in Icarus, and compare every
+training frame's delays and every evaluation with golden.train_hw."""
+import numpy as np, subprocess, sys, os, copy, json
+from golden import GoldenNet, train_hw, k_table, GSEED
+
+
+def build_top(net, X, Y, epochs, tag, eval_every=5):
+    nin, nout, nsrc, ncell = net.n_bits_in, net.n_bits_out, net.n_src, net.n_cells
+    N = len(X); m = max(1, int(np.log2(N)))
+    layer_of = {}
+    for L, nodes in enumerate(net.layer_nodes, start=1):
+        for nd in nodes:
+            layer_of[nd - nsrc] = L
+    LMAX = len(net.layer_nodes)
+    fans = [len(s) for s in net.src]
+    off = np.concatenate([[0], np.cumsum(fans)]).astype(int)
+    TOT = int(off[-1])
+    out_cell = [nd - nsrc for nd in net.out_nodes]
+    V = []
+    V.append(f"module race_top_{tag} (input wire clk, input wire rst, output reg done,")
+    V.append(f"  output reg tf_done, output reg ev_done, output reg [10:0] ep, output reg [10:0] ep_o, output reg [7:0] hits_o,")
+    V.append(f"  output wire [{8*TOT-1}:0] dl);")
+    V.append(f"  localparam N = {N}, E = {epochs}, LMAX = {LMAX};")
+    V.append("  localparam S_INIT=0,S_EPOCH=1,S_FRST=2,S_FWD=3,S_DEC=4,S_BWD=5,S_EFRST=6,S_EFWD=7,S_ECHK=8,S_DONE=9;")
+    V.append("  reg [3:0] state; reg [9:0] cyc; reg [4:0] mask; reg [7:0] xbits; reg [7:0] ybits;")
+    V.append(f"  reg [{m}:0] j, e, st, sd; reg [3:0] lcnt; reg [2:0] evc; reg [7:0] hits; reg [31:0] gx;")
+    V.append("  wire frame_rst = (state == S_FRST) || (state == S_EFRST);")
+    V.append("  wire dstep = (state == S_DEC); wire bphase = (state == S_BWD);")
+    V.append("  always @(posedge clk) if (rst || frame_rst) cyc <= 10'd0; else if (cyc != 10'h3ff) cyc <= cyc + 10'd1;")
+    # xorshift for the global order
+    V.append("  wire [31:0] g1 = gx ^ (gx << 13); wire [31:0] g2 = g1 ^ (g1 >> 17); wire [31:0] gnx = g2 ^ (g2 << 5);")
+    # pattern ROM
+    V.append("  function [7:0] xrom; input [7:0] i; begin case (i)")
+    for i, x in enumerate(X):
+        V.append(f"    {i}: xrom = 8'd{sum(int(b) << q for q, b in enumerate(x))};")
+    V.append("    default: xrom = 8'd0; endcase end endfunction")
+    V.append("  function [7:0] yrom; input [7:0] i; begin case (i)")
+    for i, y in enumerate(Y):
+        V.append(f"    {i}: yrom = 8'd{sum(int(b) << q for q, b in enumerate(y))};")
+    V.append("    default: yrom = 8'd0; endcase end endfunction")
+    # k schedule table as transitions
+    ks = k_table(epochs)
+    V.append("  function [4:0] kmask; input [10:0] t; begin")
+    V.append(f"    kmask = 5'd{(1 << ks[0]) - 1};")
+    for ep in range(1, epochs):
+        if ks[ep] != ks[ep - 1]:
+            V.append(f"    if (t >= {ep}) kmask = 5'd{(1 << ks[ep]) - 1};")
+    V.append("  end endfunction")
+    V.append(f"  wire [{m}:0] idx = (st + sd * j) & (N - 1);")
+    # fire levels
+    V.append(f"  wire [{nsrc + ncell - 1}:0] fl;")
+    for i in range(nin):
+        V.append(f"  assign fl[{2*i}]   = (cyc >= (xbits[{i}] ? 10'd0 : 10'd40));")
+        V.append(f"  assign fl[{2*i+1}] = (cyc >= (xbits[{i}] ? 10'd40 : 10'd0));")
+    V.append(f"  assign fl[{2*nin}] = 1'b1;")
+    V.append(f"  wire [{ncell-1}:0] fd; wire [{10*ncell-1}:0] tf; wire [{3*ncell-1}:0] cs; wire [{4*ncell-1}:0] to;")
+    # decision tokens
+    dec = {c: [] for c in out_cell}
+    for b in range(nout):
+        c1, c0 = out_cell[2 * b], out_cell[2 * b + 1]
+        V.append(f"  wire [9:0] tr{b} = ybits[{b}] ? tf[{10*c1+9}:{10*c1}] : tf[{10*c0+9}:{10*c0}];")
+        V.append(f"  wire [9:0] tw{b} = ybits[{b}] ? tf[{10*c0+9}:{10*c0}] : tf[{10*c1+9}:{10*c1}];")
+        V.append(f"  wire viol{b} = ($signed({{1'b0, tw{b}}}) - $signed({{1'b0, tr{b}}})) < 11'sd6;")
+        V.append(f"  wire ok{b} = (tr{b} < tw{b});")
+        dec[c1].append(f"(viol{b} ? (ybits[{b}] ? 2'sd1 : -2'sd1) : 2'sd0)")
+        dec[c0].append(f"(viol{b} ? (ybits[{b}] ? -2'sd1 : 2'sd1) : 2'sd0)")
+    V.append("  wire allok = " + " & ".join(f"ok{b}" for b in range(nout)) + ";")
+    # children -> parent token sums
+    kids = {c: [] for c in range(ncell)}
+    for c in range(ncell):
+        for e_, s in enumerate(net.src[c]):
+            s = int(s)
+            if s >= nsrc:
+                kids[s - nsrc].append((c, e_))
+    for c in range(ncell):
+        th = net.theta[c]; fan = fans[c]
+        dinit = 0
+        for q in range(fan):
+            dinit |= int(net.dly[c][q]) << (8 * q)
+        srcbus = "{" + ", ".join(f"fl[{int(s)}]" for s in reversed(net.src[c])) + "}"
+        terms = [f"((cs[{3*k+2}:{3*k}] == 3'd{q}) ? {{{{6{{to[{4*k+3}]}}}}, to[{4*k+3}:{4*k}]}} : 10'sd0)" for k, q in kids[c]]
+        tin = " + ".join(terms) if terms else "10'sd0"
+        dt = dec[c][0] if c in dec else "2'sd0"
+        V.append(f"  wire signed [9:0] tin{c} = {tin};")
+        V.append(f"  race_cell2 #(.FANIN({fan}), .THETA({th}), .SEED(32'h{net.xs_seed[c]:08x}), .DINIT({8*fan}'h{dinit:0{2*fan}x})) u{c} ("
+                 f".clk(clk), .rst(rst), .frame_rst(frame_rst), .cyc(cyc), .mask(mask), .src_fire({srcbus}), "
+                 f".dstep(dstep), .dec_tok({dt}), .bstep(bphase && lcnt == 4'd{layer_of[c]}), .tok_in(tin{c}), "
+                 f".fire(fl[{nsrc+c}]), .cause(cs[{3*c+2}:{3*c}]), .tfire(tf[{10*c+9}:{10*c}]), .fired(fd[{c}]), "
+                 f".tok_out(to[{4*c+3}:{4*c}]), .delays(dl[{8*int(off[c+1])-1}:{8*int(off[c])}]));")
+    # controller
+    V += [
+        "  always @(posedge clk) begin",
+        "    tf_done <= 1'b0; ev_done <= 1'b0;",
+        "    if (rst) begin state <= S_INIT; done <= 1'b0; ep <= 0; evc <= 0; gx <= 32'h%08x; end" % GSEED,
+        "    else case (state)",
+        "      S_INIT: state <= S_EPOCH;",
+        f"      S_EPOCH: begin gx <= gnx; st <= gnx[{m}:0] & (N - 1); sd <= (N > 1) ? ((((gnx >> 8) & (N/2 - 1)) << 1) | 1) : 1; j <= 0; state <= S_FRST; end",
+        "      S_FRST: begin xbits <= xrom(idx); ybits <= yrom(idx); mask <= kmask(ep); state <= S_FWD; end",
+        "      S_FWD: if (&fd) state <= S_DEC;",
+        "      S_DEC: begin lcnt <= LMAX; state <= S_BWD; end",
+        "      S_BWD: if (lcnt == 4'd1) begin",
+        "          tf_done <= 1'b1;",
+        "          if (j == N - 1) begin",
+        "            if (evc == 0 || ep == E - 1) begin e <= 0; hits <= 0; state <= S_EFRST; end",
+        "            else begin ep <= ep + 1; evc <= (evc == 4) ? 0 : evc + 1; state <= S_EPOCH; end",
+        "          end else begin j <= j + 1; state <= S_FRST; end",
+        "        end else lcnt <= lcnt - 4'd1;",
+        "      S_EFRST: begin xbits <= xrom(e); ybits <= yrom(e); mask <= 5'd0; state <= S_EFWD; end",
+        "      S_EFWD: if (&fd) state <= S_ECHK;",
+        "      S_ECHK: begin",
+        "          if (e == N - 1) begin",
+        "            ev_done <= 1'b1; hits_o <= hits + allok; ep_o <= ep;",
+        "            if (hits + allok == N || ep == E - 1) begin state <= S_DONE; done <= 1'b1; end",
+        "            else begin ep <= ep + 1; evc <= (evc == 4) ? 0 : evc + 1; state <= S_EPOCH; end",
+        "          end else begin hits <= hits + allok; e <= e + 1; state <= S_EFRST; end",
+        "        end",
+        "      S_DONE: done <= 1'b1;",
+        "    endcase",
+        "  end",
+        "endmodule"]
+    return "\n".join(V), TOT
+
+
+def tb(tag, TOT, maxcyc):
+    return "\n".join([
+        "`timescale 1ns/1ps", f"module tbp2_{tag};",
+        "  reg clk = 0, rst = 1; wire done, tf_done, ev_done; wire [10:0] ep, ep_o; wire [7:0] hits_o;",
+        f"  wire [{8*TOT-1}:0] dl; integer fh, q; integer ncyc = 0;",
+        f"  race_top_{tag} dut(.clk(clk), .rst(rst), .done(done), .tf_done(tf_done), .ev_done(ev_done), .ep(ep), .ep_o(ep_o), .hits_o(hits_o), .dl(dl));",
+        "  always #5 clk = ~clk;",
+        f"  initial begin fh = $fopen(\"rtl/p2_{tag}.txt\", \"w\"); @(negedge clk); @(negedge clk) rst = 0; end",
+        "  always @(negedge clk) if (!rst) begin",
+        "    ncyc = ncyc + 1;",
+        f"    if (tf_done) begin $fwrite(fh, \"D\"); for (q = 0; q < {TOT}; q = q + 1) $fwrite(fh, \" %0d\", dl[8*q +: 8]); $fwrite(fh, \"\\n\"); end",
+        "    if (ev_done) $fwrite(fh, \"E %0d %0d\\n\", ep_o, hits_o);",
+        f"    if (done || ncyc > {maxcyc}) begin $fwrite(fh, \"END %0d %0d\\n\", done, ncyc); $fclose(fh); $finish; end",
+        "  end", "endmodule"])
+
+
+def run(task_name, layers, th, seed, epochs, tag, mutate=None, cell='rtl/race_cell2.v', maxcyc=3_000_000, n_init=(20, 60)):
+    from racesim import task
+    X, Y = task(task_name)
+    net = GoldenNet(len(X[0]), len(Y[0]), layers, fan_in=6, theta_choices=th, seed=seed, n_init=n_init)
+    net.xs_seed = list(net.xs)
+    rtl_net = copy.deepcopy(net)
+    top, TOT = build_top(rtl_net, X, Y, epochs, tag)
+    if mutate:
+        top = mutate(top)
+    open(f'rtl/race_top_{tag}.v', 'w').write(top)
+    open(f'rtl/tbp2_{tag}.v', 'w').write(tb(tag, TOT, maxcyc))
+    r = subprocess.run(['iverilog', '-g2012', '-o', f'rtl/simp2_{tag}', cell,
+                        f'rtl/race_top_{tag}.v', f'rtl/tbp2_{tag}.v'], capture_output=True, text=True)
+    if r.returncode:
+        print(r.stderr[:3000]); sys.exit(1)
+    subprocess.run(['vvp', f'rtl/simp2_{tag}'], check=True, capture_output=True)
+    lines = open(f'rtl/p2_{tag}.txt').read().strip().splitlines()
+    D = [np.array(list(map(int, l.split()[1:]))) for l in lines if l.startswith('D')]
+    Ev = [tuple(map(int, l.split()[1:])) for l in lines if l.startswith('E ')]
+    endl = [l for l in lines if l.startswith('END')]
+    g = train_hw(copy.deepcopy(net), X, Y, epochs=epochs, log_delays=True)
+    nf = min(len(D), len(g['dlog']))
+    bad_frames = sum(int(not np.array_equal(D[i], g['dlog'][i])) for i in range(nf))
+    first_bad = next((i for i in range(nf) if not np.array_equal(D[i], g['dlog'][i])), None)
+    return dict(task=task_name, seed=seed, rtl_train_frames=len(D), golden_train_frames=len(g['dlog']),
+                frames_with_any_delay_mismatch=bad_frames, first_bad_frame=first_bad,
+                rtl_evals=Ev, golden_evals=g['alog'], evals_equal=(Ev == [tuple(a) for a in g['alog']]),
+                golden_final_acc=g['acc'], rtl_end=endl)
+
+
+if __name__ == '__main__':
+    for s in [2, 1]:
+        print(json.dumps(run('xor', [32, 32], (1, 2, 3), s, 1500, f'xor{s}')), flush=True)

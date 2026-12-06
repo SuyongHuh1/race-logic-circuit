@@ -1,0 +1,5 @@
+{"seed": 101, "mut": "orig", "class_match": 10000, "n": 10000, "score_match": 10000, "ties_at_max": 402, "hw_acc": 0.9068, "sw_acc": 0.9068}
+{"seed": 102, "mut": "orig", "class_match": 10000, "n": 10000, "score_match": 10000, "ties_at_max": 331, "hw_acc": 0.9169, "sw_acc": 0.9169}
+{"seed": 103, "mut": "orig", "class_match": 10000, "n": 10000, "score_match": 10000, "ties_at_max": 419, "hw_acc": 0.8942, "sw_acc": 0.8942}
+{"seed": 101, "mut": "tie_high", "class_match": 9598, "n": 10000, "score_match": 10000, "ties_at_max": 402, "hw_acc": 0.915, "sw_acc": 0.9068}
+{"seed": 101, "mut": "le", "class_match": 9833, "n": 10000, "score_match": 7281, "ties_at_max": 402, "hw_acc": 0.909, "sw_acc": 0.9068}

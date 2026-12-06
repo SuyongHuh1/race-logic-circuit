@@ -1,0 +1,2 @@
+dv3f1 TOT 1080 dead 14 stuck 108
+{'clean': {'stop_ep': 999, 'hits': 979, 'val': 0.9413919413919414}, 'dead_phase': {'fsel': 1, 'stop_ep': 199, 'hits': 907, 'val_A': 0.6153846153846154, 'val_B': 0.945054945054945}, 'stuck_phase': {'fsel': 2, 'stop_ep': 199, 'hits': 922, 'val_A': 0.38461538461538464, 'val_B': 0.9377289377289377}}

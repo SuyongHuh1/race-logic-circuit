@@ -1,0 +1,2 @@
+max |Delta-P| 0.0614  all <= P(N_e): True
+mean P(N_e) 0.224 median 0.091  corr(Delta,P) 0.9972

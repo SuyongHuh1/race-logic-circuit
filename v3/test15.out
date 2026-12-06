@@ -1,0 +1,8 @@
+  File "v3/test15.py", line 2
+    Usage: EVM=2 [SIG0 SIG1 GMAX via spec] python v3/s2.py <cond> <out>"""
+                                                                       ^
+SyntaxError: unterminated triple-quoted string literal (detected at line 25)
+  File "v3/test15.py", line 2
+    Usage: EVM=2 [SIG0 SIG1 GMAX via spec] python v3/s2.py <cond> <out>"""
+                                                                       ^
+SyntaxError: unterminated triple-quoted string literal (detected at line 25)

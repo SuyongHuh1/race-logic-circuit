@@ -1,0 +1,202 @@
+{
+ "pnp1_1": {
+  "n": 10,
+  "stopped": 10,
+  "robust": 10,
+  "ep_med": 15.0,
+  "ep_rng": [
+   10,
+   20
+  ],
+  "us_med": 161.4,
+  "strict_acc": 1.0,
+  "flips": 0,
+  "evals": 48080,
+  "control": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "allfire": true
+ },
+ "pnp2_1": {
+  "n": 10,
+  "stopped": 10,
+  "robust": 10,
+  "ep_med": 25.0,
+  "ep_rng": [
+   20,
+   75
+  ],
+  "us_med": 271.7,
+  "strict_acc": 1.0,
+  "flips": 0,
+  "evals": 48080,
+  "control": [
+   0.625,
+   0.625,
+   0.625
+  ],
+  "allfire": true
+ },
+ "pnp3_1": {
+  "n": 10,
+  "stopped": 10,
+  "robust": 10,
+  "ep_med": 32.5,
+  "ep_rng": [
+   15,
+   85
+  ],
+  "us_med": 390.43,
+  "strict_acc": 1.0,
+  "flips": 0,
+  "evals": 48080,
+  "control": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "allfire": true
+ },
+ "pnp4_1": {
+  "n": 10,
+  "stopped": 10,
+  "robust": 10,
+  "ep_med": 60.0,
+  "ep_rng": [
+   20,
+   65
+  ],
+  "us_med": 548.88,
+  "strict_acc": 1.0,
+  "flips": 0,
+  "evals": 48080,
+  "control": [
+   0.625,
+   0.625,
+   0.625
+  ],
+  "allfire": true
+ },
+ "pnp5_1": {
+  "n": 10,
+  "stopped": 10,
+  "robust": 7,
+  "ep_med": 32.5,
+  "ep_rng": [
+   10,
+   55
+  ],
+  "us_med": 330.77,
+  "strict_acc": 0.9592,
+  "flips": 1961,
+  "evals": 48080,
+  "control": [
+   0.625,
+   0.625,
+   0.625
+  ],
+  "allfire": true
+ },
+ "pnx1_1": {
+  "n": 10,
+  "stopped": 10,
+  "robust": 10,
+  "ep_med": 12.5,
+  "ep_rng": [
+   5,
+   40
+  ],
+  "us_med": 68.81,
+  "strict_acc": 1.0,
+  "flips": 0,
+  "evals": 24040,
+  "control": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "allfire": true
+ },
+ "pnx2_1": {
+  "n": 10,
+  "stopped": 9,
+  "robust": 9,
+  "ep_med": 35.0,
+  "ep_rng": [
+   25,
+   55
+  ],
+  "us_med": 183.44,
+  "strict_acc": 0.975,
+  "flips": 601,
+  "evals": 24040,
+  "control": [
+   0.25,
+   0.25,
+   0.25
+  ],
+  "allfire": true
+ },
+ "pnx3_1": {
+  "n": 10,
+  "stopped": 10,
+  "robust": 2,
+  "ep_med": 10.0,
+  "ep_rng": [
+   0,
+   20
+  ],
+  "us_med": 59.540000000000006,
+  "strict_acc": 0.7218,
+  "flips": 6688,
+  "evals": 24040,
+  "control": [
+   0.47,
+   0.483,
+   0.485
+  ],
+  "allfire": true
+ },
+ "pnx4_1": {
+  "n": 10,
+  "stopped": 10,
+  "robust": 10,
+  "ep_med": 85.0,
+  "ep_rng": [
+   30,
+   195
+  ],
+  "us_med": 401.6,
+  "strict_acc": 1.0,
+  "flips": 0,
+  "evals": 24040,
+  "control": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "allfire": true
+ },
+ "pnx5_1": {
+  "n": 10,
+  "stopped": 9,
+  "robust": 9,
+  "ep_med": 20.0,
+  "ep_rng": [
+   15,
+   45
+  ],
+  "us_med": 106.5,
+  "strict_acc": 0.975,
+  "flips": 601,
+  "evals": 24040,
+  "control": [
+   0.25,
+   0.25,
+   0.25
+  ],
+  "allfire": true
+ }
+}

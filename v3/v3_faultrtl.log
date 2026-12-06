@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "v3/v3_faultrtl.py", line 52, in <module>
+    d = np.array(p[2:]); m = int((d != np.asarray(f['final'])).sum())
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: operands could not be broadcast together with shapes (251,) (250,) 

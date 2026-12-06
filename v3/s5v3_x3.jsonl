@@ -1,0 +1,10 @@
+{"mode": "x3", "c": "dH_base", "seed": 102, "ideal": 0.9267399267399268, "measured_insitu": 0.9194139194139194, "offline_transfer": 0.9523809523809523, "taps_at_top": 0.14722222222222223, "sf": 333218}
+{"mode": "x3", "c": "dH_base", "seed": 101, "ideal": 0.9120879120879121, "measured_insitu": 0.9120879120879121, "offline_transfer": 0.9084249084249084, "taps_at_top": 0.13796296296296295, "sf": 339717}
+{"mode": "x3", "c": "dH_base", "seed": 103, "ideal": 0.945054945054945, "measured_insitu": 0.945054945054945, "offline_transfer": 0.9487179487179487, "taps_at_top": 0.13425925925925927, "sf": 333565}
+{"mode": "x3", "c": "dH_base", "seed": 104, "ideal": 0.9487179487179487, "measured_insitu": 0.9340659340659341, "offline_transfer": 0.9413919413919414, "taps_at_top": 0.15, "sf": 338235}
+{"mode": "x3", "c": "dH_base", "seed": 105, "ideal": 0.9157509157509157, "measured_insitu": 0.9157509157509157, "offline_transfer": 0.9120879120879121, "taps_at_top": 0.13796296296296295, "sf": 338228}
+{"mode": "x3", "c": "dfin", "seed": 102, "ideal": 0.9120879120879121, "measured_insitu": 0.9230769230769231, "offline_transfer": 0.9010989010989011, "taps_at_top": 0.15833333333333333, "sf": 0}
+{"mode": "x3", "c": "dfin", "seed": 101, "ideal": 0.9413919413919414, "measured_insitu": 0.9340659340659341, "offline_transfer": 0.9304029304029304, "taps_at_top": 0.1537037037037037, "sf": 0}
+{"mode": "x3", "c": "dfin", "seed": 103, "ideal": 0.9230769230769231, "measured_insitu": 0.9487179487179487, "offline_transfer": 0.945054945054945, "taps_at_top": 0.15, "sf": 0}
+{"mode": "x3", "c": "dfin", "seed": 104, "ideal": 0.9120879120879121, "measured_insitu": 0.9560439560439561, "offline_transfer": 0.9047619047619048, "taps_at_top": 0.1361111111111111, "sf": 0}
+{"mode": "x3", "c": "dfin", "seed": 105, "ideal": 0.9120879120879121, "measured_insitu": 0.9230769230769231, "offline_transfer": 0.9084249084249084, "taps_at_top": 0.16203703703703703, "sf": 0}

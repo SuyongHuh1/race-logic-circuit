@@ -1,0 +1,12 @@
+{"c": "k3_L40", "seed": 101, "tie_low": 0.8624, "tie_margin": 0.8774, "margin_sum": 0.8827, "edges": 6120, "boost": 0.0, "epochs": 500.0, "sframes": 375315.0}
+{"c": "k3_L40", "seed": 102, "tie_low": 0.8766, "tie_margin": 0.8899, "margin_sum": 0.8941, "edges": 6120, "boost": 0.0, "epochs": 500.0, "sframes": 366561.1}
+{"c": "k3_L40", "seed": 103, "tie_low": 0.8617, "tie_margin": 0.8805, "margin_sum": 0.8835, "edges": 6120, "boost": 0.0, "epochs": 500.0, "sframes": 380140.0}
+{"c": "k3_L160", "seed": 101, "tie_low": 0.9219, "tie_margin": 0.9311, "margin_sum": 0.9355, "edges": 18720, "boost": 0.0, "epochs": 500.0, "sframes": 376787.0}
+{"c": "k3_L160", "seed": 102, "tie_low": 0.9223, "tie_margin": 0.9327, "margin_sum": 0.9366, "edges": 18720, "boost": 0.0, "epochs": 500.0, "sframes": 381487.9}
+{"c": "k3_L160", "seed": 103, "tie_low": 0.921, "tie_margin": 0.9315, "margin_sum": 0.9361, "edges": 18720, "boost": 0.0, "epochs": 500.0, "sframes": 374810.0}
+{"c": "k3_L320", "seed": 101, "tie_low": 0.9294, "tie_margin": 0.9354, "margin_sum": 0.9376, "edges": 35520, "boost": 0.0, "epochs": 500.0, "sframes": 378559.7}
+{"c": "k3_L320", "seed": 102, "tie_low": 0.9297, "tie_margin": 0.9378, "margin_sum": 0.9415, "edges": 35520, "boost": 0.0, "epochs": 500.0, "sframes": 374649.2}
+{"c": "k3_L320", "seed": 103, "tie_low": 0.9276, "tie_margin": 0.9365, "margin_sum": 0.9402, "edges": 35520, "boost": 0.0, "epochs": 500.0, "sframes": 369759.6}
+{"c": "k3_L640", "seed": 101, "tie_low": 0.9335, "tie_margin": 0.9397, "margin_sum": 0.9431, "edges": 69120, "boost": 0.0, "epochs": 500.0, "sframes": 379208.8}
+{"c": "k3_L640", "seed": 102, "tie_low": 0.9322, "tie_margin": 0.9388, "margin_sum": 0.9442, "edges": 69120, "boost": 0.0, "epochs": 500.0, "sframes": 372940.5}
+{"c": "k3_L640", "seed": 103, "tie_low": 0.9294, "tie_margin": 0.9395, "margin_sum": 0.942, "edges": 69120, "boost": 0.0, "epochs": 500.0, "sframes": 373709.8}

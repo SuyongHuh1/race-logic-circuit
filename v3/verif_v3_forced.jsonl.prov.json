@@ -1,0 +1,43 @@
+{
+ "result": "v3/verif_v3_forced.jsonl",
+ "time": "2026-12-06 02:41:45 +0900",
+ "argv": [
+  "v3/verif_v3.py",
+  "forced"
+ ],
+ "cwd": ".",
+ "python": "3.13.18",
+ "env": {
+  "GMAX": "1",
+  "NMAX": "63",
+  "NMIN": "1",
+  "EVM": "1",
+  "TLATE": "60",
+  "MARGIN": "3",
+  "SLEND": "50",
+  "V3CELL": "1",
+  "V3SLEEP": "1",
+  "WAKEK": "1",
+  "SLEEPK": "4",
+  "RSHARED": "1",
+  "ORDER": "1",
+  "NW": "6",
+  "CW": "7",
+  "AW": "2"
+ },
+ "modules": {
+  "v3/verif_v3.py": "4d1223ba47476da56a82c5f9f7a0baa2fa5c6870a1da4c7dece64636de025b86",
+  "racesim.py": "c11e3b4d4d588015605bfca3d68269efcc5c339e84ca4751b968a44b04d247c5",
+  "golden.py": "a1ade2ecd089834c3f928f6a76e3e3192f734de9726039a9dc85620f00a13cda",
+  "gen_p2.py": "eb84820a7319d06d669205c071bad12ceb9a85d02030422e0c0d9e907b72b7ec",
+  "tools/prov.py": "90c9de9e0abb3aa604fcf4cd474e8770a99cabf7cd8d589bf5cba3fadd7b8297"
+ },
+ "files": {
+  "rtl/race_cell3.v": "75b10061179b66c7e8df6d7c1b990d25ebb79d67d33d2b848d2777578a3ea0dc",
+  "rtl/race_cell3_C4.v": "c139f247134399145868c5035be83388409202b42e64a5db9b36ce74f6bf7166",
+  "rtl/race_cell3_C5.v": "100b42a8c1840575d9dcb73f3cb98720a936a73b373efad5679fbe5809e60277",
+  "rtl/race_cell3_C6.v": "8f911e3fb91f0f67733713f4ef04c2de0929435bbd6fd8209f3928d3cd874e6d",
+  "rtl/race_cell3_C7.v": "b8264359dcb8079f0bff411b9dbea26529def2b054df301eed1d827aeb32abcb"
+ },
+ "result_sha256": "89a977594ecf21edc12b9280e4369a52a5327273f1ada1375389086a4991bbde"
+}

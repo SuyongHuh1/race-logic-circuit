@@ -1,0 +1,42 @@
+{"proto": "honest", "cfg": "2L", "seed": 0, "ep": 200, "tie_ok": 0.884, "tie_v": 0.874, "first": 0.86, "ties": 0.04}
+{"proto": "honest", "cfg": "2L", "seed": 1, "ep": 200, "tie_ok": 0.902, "tie_v": 0.896, "first": 0.896, "ties": 0.026}
+{"proto": "honest", "cfg": "2L", "seed": 2, "ep": 200, "tie_ok": 0.892, "tie_v": 0.882, "first": 0.882, "ties": 0.148}
+{"proto": "honest", "cfg": "2L", "seed": 3, "ep": 200, "tie_ok": 0.894, "tie_v": 0.878, "first": 0.874, "ties": 0.054}
+{"proto": "honest", "cfg": "2L", "seed": 4, "ep": 200, "tie_ok": 0.914, "tie_v": 0.896, "first": 0.894, "ties": 0.042}
+{"proto": "honest", "cfg": "2L", "seed": 5, "ep": 200, "tie_ok": 0.87, "tie_v": 0.858, "first": 0.862, "ties": 0.024}
+{"proto": "honest", "cfg": "2L", "seed": 6, "ep": 200, "tie_ok": 0.89, "tie_v": 0.876, "first": 0.872, "ties": 0.046}
+{"proto": "honest", "cfg": "3L", "seed": 0, "ep": 150, "tie_ok": 0.842, "tie_v": 0.83, "first": 0.822, "ties": 0.048}
+{"proto": "honest", "cfg": "3L", "seed": 1, "ep": 150, "tie_ok": 0.816, "tie_v": 0.798, "first": 0.794, "ties": 0.114}
+{"proto": "honest", "cfg": "3L", "seed": 2, "ep": 150, "tie_ok": 0.78, "tie_v": 0.776, "first": 0.776, "ties": 0.016}
+{"proto": "honest", "cfg": "3L", "seed": 3, "ep": 150, "tie_ok": 0.766, "tie_v": 0.756, "first": 0.746, "ties": 0.05}
+{"proto": "honest", "cfg": "3L", "seed": 4, "ep": 150, "tie_ok": 0.814, "tie_v": 0.806, "first": 0.81, "ties": 0.018}
+{"proto": "honest", "cfg": "3L", "seed": 5, "ep": 150, "tie_ok": 0.774, "tie_v": 0.77, "first": 0.734, "ties": 0.06}
+{"proto": "honest", "cfg": "3L", "seed": 6, "ep": 150, "tie_ok": 0.766, "tie_v": 0.75, "first": 0.748, "ties": 0.046}
+{"proto": "honest", "cfg": "2L_bin", "seed": 0, "ep": 150, "tie_ok": 0.818, "tie_v": 0.8, "first": 0.786, "ties": 0.078}
+{"proto": "honest", "cfg": "2L_bin", "seed": 1, "ep": 150, "tie_ok": 0.71, "tie_v": 0.658, "first": 0.652, "ties": 0.122}
+{"proto": "honest", "cfg": "2L_bin", "seed": 2, "ep": 150, "tie_ok": 0.758, "tie_v": 0.74, "first": 0.678, "ties": 0.164}
+{"proto": "honest", "cfg": "2L_bin", "seed": 3, "ep": 150, "tie_ok": 0.834, "tie_v": 0.762, "first": 0.63, "ties": 0.328}
+{"proto": "honest", "cfg": "2L_bin", "seed": 4, "ep": 150, "tie_ok": 0.756, "tie_v": 0.726, "first": 0.716, "ties": 0.112}
+{"proto": "honest", "cfg": "2L_bin", "seed": 5, "ep": 150, "tie_ok": 0.738, "tie_v": 0.72, "first": 0.724, "ties": 0.074}
+{"proto": "honest", "cfg": "2L_bin", "seed": 6, "ep": 150, "tie_ok": 0.76, "tie_v": 0.746, "first": 0.738, "ties": 0.038}
+{"proto": "honest", "cfg": "3L_bin", "seed": 0, "ep": 150, "tie_ok": 0.45, "tie_v": 0.374, "first": 0.344, "ties": 0.304}
+{"proto": "honest", "cfg": "3L_bin", "seed": 1, "ep": 150, "tie_ok": 0.166, "tie_v": 0.138, "first": 0.142, "ties": 0.084}
+{"proto": "honest", "cfg": "3L_bin", "seed": 2, "ep": 150, "tie_ok": 0.446, "tie_v": 0.398, "first": 0.29, "ties": 0.286}
+{"proto": "honest", "cfg": "3L_bin", "seed": 3, "ep": 150, "tie_ok": 0.17, "tie_v": 0.13, "first": 0.14, "ties": 0.09}
+{"proto": "honest", "cfg": "3L_bin", "seed": 4, "ep": 150, "tie_ok": 0.286, "tie_v": 0.23, "first": 0.192, "ties": 0.266}
+{"proto": "honest", "cfg": "3L_bin", "seed": 5, "ep": 150, "tie_ok": 0.134, "tie_v": 0.126, "first": 0.124, "ties": 0.02}
+{"proto": "honest", "cfg": "3L_bin", "seed": 6, "ep": 150, "tie_ok": 0.254, "tie_v": 0.196, "first": 0.194, "ties": 0.152}
+{"proto": "favour", "cfg": "2L", "seed": 0, "best_ep": 107, "best_tie_ok": 0.9528, "best_first": 0.9278, "ties_at_best": 0.0278, "max_ties": 0.8389, "degen_ep": 14, "degen_ties": 0.8389, "degen_tie_ok": 0.3722, "degen_first": 0.2722}
+{"proto": "favour", "cfg": "2L", "seed": 1, "best_ep": 189, "best_tie_ok": 0.9417, "best_first": 0.9389, "ties_at_best": 0.0194, "max_ties": 0.9972, "degen_ep": 12, "degen_ties": 0.9972, "degen_tie_ok": 0.2056, "degen_first": 0.1056}
+{"proto": "favour", "cfg": "2L", "seed": 2, "best_ep": 155, "best_tie_ok": 0.9306, "best_first": 0.9167, "ties_at_best": 0.0333, "max_ties": 1.0, "degen_ep": 11, "degen_ties": 1.0, "degen_tie_ok": 0.2, "degen_first": 0.1}
+{"proto": "favour", "cfg": "2L", "seed": 3, "best_ep": 37, "best_tie_ok": 0.95, "best_first": 0.8389, "ties_at_best": 0.1306, "max_ties": 1.0, "degen_ep": 8, "degen_ties": 1.0, "degen_tie_ok": 0.2028, "degen_first": 0.1028}
+{"proto": "favour", "cfg": "2L", "seed": 4, "best_ep": 83, "best_tie_ok": 0.9417, "best_first": 0.9389, "ties_at_best": 0.0167, "max_ties": 1.0, "degen_ep": 7, "degen_ties": 1.0, "degen_tie_ok": 0.2028, "degen_first": 0.1028}
+{"proto": "favour", "cfg": "2L", "seed": 5, "best_ep": 145, "best_tie_ok": 0.925, "best_first": 0.9, "ties_at_best": 0.0556, "max_ties": 0.6667, "degen_ep": 66, "degen_ties": 0.6667, "degen_tie_ok": 0.5667, "degen_first": 0.4611}
+{"proto": "favour", "cfg": "2L", "seed": 6, "best_ep": 58, "best_tie_ok": 0.9194, "best_first": 0.8833, "ties_at_best": 0.1139, "max_ties": 0.4889, "degen_ep": 6, "degen_ties": 0.4889, "degen_tie_ok": 0.5111, "degen_first": 0.2389}
+{"proto": "favour", "cfg": "3L", "seed": 0, "best_ep": 94, "best_tie_ok": 0.8556, "best_first": 0.8417, "ties_at_best": 0.05, "max_ties": 0.3194, "degen_ep": 2, "degen_ties": 0.3194, "degen_tie_ok": 0.2667, "degen_first": 0.2056}
+{"proto": "favour", "cfg": "3L", "seed": 1, "best_ep": 126, "best_tie_ok": 0.8556, "best_first": 0.8139, "ties_at_best": 0.0917, "max_ties": 0.4917, "degen_ep": 14, "degen_ties": 0.4917, "degen_tie_ok": 0.6111, "degen_first": 0.3944}
+{"proto": "favour", "cfg": "3L", "seed": 2, "best_ep": 70, "best_tie_ok": 0.8333, "best_first": 0.8139, "ties_at_best": 0.0444, "max_ties": 0.4389, "degen_ep": 3, "degen_ties": 0.4389, "degen_tie_ok": 0.4417, "degen_first": 0.3556}
+{"proto": "favour", "cfg": "3L", "seed": 3, "best_ep": 140, "best_tie_ok": 0.9, "best_first": 0.8889, "ties_at_best": 0.0167, "max_ties": 0.45, "degen_ep": 93, "degen_ties": 0.45, "degen_tie_ok": 0.7139, "degen_first": 0.5944}
+{"proto": "favour", "cfg": "3L", "seed": 4, "best_ep": 144, "best_tie_ok": 0.8972, "best_first": 0.8889, "ties_at_best": 0.0389, "max_ties": 0.3444, "degen_ep": 25, "degen_ties": 0.3444, "degen_tie_ok": 0.7583, "degen_first": 0.6556}
+{"proto": "favour", "cfg": "3L", "seed": 5, "best_ep": 149, "best_tie_ok": 0.8444, "best_first": 0.8333, "ties_at_best": 0.0361, "max_ties": 0.4444, "degen_ep": 9, "degen_ties": 0.4444, "degen_tie_ok": 0.4722, "degen_first": 0.3417}
+{"proto": "favour", "cfg": "3L", "seed": 6, "best_ep": 143, "best_tie_ok": 0.8361, "best_first": 0.7889, "ties_at_best": 0.0972, "max_ties": 0.4333, "degen_ep": 11, "degen_ties": 0.4333, "degen_tie_ok": 0.5444, "degen_first": 0.3444}

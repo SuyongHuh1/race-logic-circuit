@@ -1,0 +1,33 @@
+nmv3s101 delays 10320 / 10320
+  class 0 ep 499/499 hits 920/920 delays 1032 ms 31451
+  class 1 ep 499/499 hits 979/979 delays 1032 ms 30040
+  class 2 ep 499/499 hits 945/945 delays 1032 ms 32453
+  class 3 ep 499/499 hits 889/889 delays 1032 ms 32930
+  class 4 ep 499/499 hits 889/889 delays 1032 ms 33431
+  class 5 ep 499/499 hits 898/898 delays 1032 ms 32881
+  class 6 ep 499/499 hits 949/949 delays 1032 ms 31547
+  class 7 ep 499/499 hits 926/926 delays 1032 ms 31912
+  class 8 ep 499/499 hits 757/757 delays 1032 ms 34973
+  class 9 ep 499/499 hits 854/854 delays 1032 ms 33528
+nmv3s102 delays 10320 / 10320
+  class 0 ep 499/499 hits 936/936 delays 1032 ms 31506
+  class 1 ep 499/499 hits 998/998 delays 1032 ms 29045
+  class 2 ep 499/499 hits 907/907 delays 1032 ms 32506
+  class 3 ep 499/499 hits 871/871 delays 1032 ms 32448
+  class 4 ep 499/499 hits 893/893 delays 1032 ms 33124
+  class 5 ep 499/499 hits 867/867 delays 1032 ms 32961
+  class 6 ep 499/499 hits 972/972 delays 1032 ms 30528
+  class 7 ep 499/499 hits 885/885 delays 1032 ms 32496
+  class 8 ep 499/499 hits 798/798 delays 1032 ms 34438
+  class 9 ep 499/499 hits 810/810 delays 1032 ms 33569
+nmv3s103 delays 10320 / 10320
+  class 0 ep 499/499 hits 955/955 delays 1032 ms 30954
+  class 1 ep 499/499 hits 960/960 delays 1032 ms 30046
+  class 2 ep 499/499 hits 922/922 delays 1032 ms 32580
+  class 3 ep 499/499 hits 887/887 delays 1032 ms 32945
+  class 4 ep 499/499 hits 851/851 delays 1032 ms 33487
+  class 5 ep 499/499 hits 876/876 delays 1032 ms 33929
+  class 6 ep 499/499 hits 902/902 delays 1032 ms 33017
+  class 7 ep 499/499 hits 863/863 delays 1032 ms 32448
+  class 8 ep 499/499 hits 819/819 delays 1032 ms 35465
+  class 9 ep 499/499 hits 826/826 delays 1032 ms 34459

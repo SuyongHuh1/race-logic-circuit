@@ -1,0 +1,154 @@
+{
+ "dv3s1": {
+  "alm": 37074,
+  "util": 88.5,
+  "regs": 31853,
+  "fmax_worst_MHz": null
+ },
+ "dv3s2": {
+  "alm": 36990,
+  "util": 88.3,
+  "regs": 31743,
+  "fmax_worst_MHz": null
+ },
+ "dv3s3": {
+  "alm": 37053,
+  "util": 88.4,
+  "regs": 31711,
+  "fmax_worst_MHz": null
+ },
+ "dv3s4": {
+  "alm": 37182,
+  "util": 88.7,
+  "regs": 31785,
+  "fmax_worst_MHz": null
+ },
+ "dv3s5": {
+  "alm": 37017,
+  "util": 88.3,
+  "regs": 31801,
+  "fmax_worst_MHz": null
+ },
+ "mv3s101": {
+  "alm": 35689,
+  "util": 85.2,
+  "regs": 30254,
+  "fmax_worst_MHz": null
+ },
+ "pfp1": {
+  "alm": 18397,
+  "util": 43.9,
+  "regs": 5598,
+  "fmax_worst_MHz": null
+ },
+ "pfx1": {
+  "alm": 12528,
+  "util": 29.9,
+  "regs": 3922,
+  "fmax_worst_MHz": null
+ },
+ "phh1": {
+  "alm": 18544,
+  "util": 44.2,
+  "regs": 5636,
+  "fmax_worst_MHz": null
+ },
+ "phh2": {
+  "alm": 23231,
+  "util": 55.4,
+  "regs": 6747,
+  "fmax_worst_MHz": null
+ },
+ "php1": {
+  "alm": 18468,
+  "util": 44.1,
+  "regs": 5620,
+  "fmax_worst_MHz": null
+ },
+ "phx1": {
+  "alm": 12632,
+  "util": 30.1,
+  "regs": 3942,
+  "fmax_worst_MHz": null
+ },
+ "rt15": {
+  "alm": 11682,
+  "util": 27.9,
+  "regs": 13288,
+  "fmax_worst_MHz": 73.63
+ },
+ "rt3": {
+  "alm": 14170,
+  "util": 33.8,
+  "regs": 13316,
+  "fmax_worst_MHz": 73.06
+ },
+ "v15_5x1_f0": {
+  "alm": 11788,
+  "util": 28.1,
+  "regs": 13305,
+  "fmax_worst_MHz": 73.72
+ },
+ "v3s_5x1_f0": {
+  "alm": 12013,
+  "util": 28.7,
+  "regs": 13326,
+  "fmax_worst_MHz": 73.26
+ },
+ "derived": {
+  "aggressive": {
+   "v15": {
+    "alm": 11682,
+    "util": 27.9,
+    "regs": 13288,
+    "fmax_worst_MHz": 73.63
+   },
+   "v3": {
+    "alm": 14170,
+    "util": 33.8,
+    "regs": 13316,
+    "fmax_worst_MHz": 73.06
+   },
+   "alm_ratio": 0.213,
+   "dregs": 28
+  },
+  "default": {
+   "v15": {
+    "alm": 11788,
+    "util": 28.1,
+    "regs": 13305,
+    "fmax_worst_MHz": 73.72
+   },
+   "v3": {
+    "alm": 12013,
+    "util": 28.7,
+    "regs": 13326,
+    "fmax_worst_MHz": 73.26
+   },
+   "alm_ratio": 0.0191,
+   "dregs": 21
+  },
+  "alm_per_edge_v15": 97.81666666666666,
+  "alm_per_edge_v3": 97.26666666666667,
+  "heater_alm": 4687,
+  "heater_util": 55.4,
+  "digits_util": [
+   88.5,
+   88.3,
+   88.4,
+   88.7,
+   88.3
+  ]
+ },
+ "phh1_ambient": {
+  "n": 84,
+  "span_min": 35.7,
+  "range_pct": 0.204,
+  "ref_block_means": [
+   556865.0,
+   556970.75,
+   557606.75
+  ],
+  "first_last_ref_pct": 0.133
+ }
+}

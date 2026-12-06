@@ -1,0 +1,63 @@
+m_s_1024 {'lr': 0.003, 'alpha': 0.01, 'epochs': 300}
+m_b_1024 {'lr': 0.003, 'alpha': 0.01, 'epochs': 300}
+m_l_1024 {'lr': 0.001, 'alpha': 0.0001, 'epochs': 300}
+m_s_4096 {'lr': 0.003, 'alpha': 0.01, 'epochs': 300}
+m_b_4096 {'lr': 0.003, 'alpha': 0.01, 'epochs': 100}
+m_l_4096 {'lr': 0.003, 'alpha': 0.01, 'epochs': 100}
+d_s {'lr': 0.003, 'alpha': 0.01, 'epochs': 300}
+d_b {'lr': 0.003, 'alpha': 0.01, 'epochs': 300}
+d_l {'lr': 0.003, 'alpha': 0.01, 'epochs': 300}
+saved v3/ext_ensm_mV3p_nR_401_h4_s_1024.npz
+saved v3/ext_ensm_mV3p_nR_408_h4_s_1024.npz
+saved v3/ext_ensm_mV3p_nR_415_h4_s_1024.npz
+saved v3/ext_ensm_mV3p_nR_401_h4_s_4096.npz
+saved v3/ext_ensm_mV3p_nR_408_h4_s_4096.npz
+saved v3/ext_ensm_mV3p_nR_415_h4_s_4096.npz
+saved v3/ext_ensm_mV3p_nR_401_h4_b_1024.npz
+saved v3/ext_ensm_mV3p_nR_408_h4_b_1024.npz
+saved v3/ext_ensm_mV3p_nR_415_h4_b_1024.npz
+saved v3/ext_ensm_mV3p_nR_401_h4_b_4096.npz
+saved v3/ext_ensm_mV3p_nR_408_h4_b_4096.npz
+saved v3/ext_ensm_mV3p_nR_415_h4_b_4096.npz
+saved v3/ext_ensm_mV3p_nR_401_h4_l_1024.npz
+saved v3/ext_ensm_mV3p_nR_408_h4_l_1024.npz
+saved v3/ext_ensm_mV3p_nR_415_h4_l_1024.npz
+saved v3/ext_ensm_mV3p_nR_401_h4_l_4096.npz
+saved v3/ext_ensm_mV3p_nR_408_h4_l_4096.npz
+saved v3/ext_ensm_mV3p_nR_415_h4_l_4096.npz
+saved v3/ext_ensm_mX_v15_R_401_h4_s_1024.npz
+saved v3/ext_ensm_mX_v15_R_408_h4_s_1024.npz
+saved v3/ext_ensm_mX_v15_R_415_h4_s_1024.npz
+saved v3/ext_ensm_mX_v15_R_401_h4_s_4096.npz
+saved v3/ext_ensm_mX_v15_R_408_h4_s_4096.npz
+saved v3/ext_ensm_mX_v15_R_415_h4_s_4096.npz
+saved v3/ext_ensm_mX_v15_R_401_h4_b_1024.npz
+saved v3/ext_ensm_mX_v15_R_408_h4_b_1024.npz
+saved v3/ext_ensm_mX_v15_R_415_h4_b_1024.npz
+saved v3/ext_ensm_mX_v15_R_401_h4_b_4096.npz
+saved v3/ext_ensm_mX_v15_R_408_h4_b_4096.npz
+saved v3/ext_ensm_mX_v15_R_415_h4_b_4096.npz
+saved v3/ext_ensm_mX_v15_R_401_h4_l_1024.npz
+saved v3/ext_ensm_mX_v15_R_408_h4_l_1024.npz
+saved v3/ext_ensm_mX_v15_R_415_h4_l_1024.npz
+saved v3/ext_ensm_mX_v15_R_401_h4_l_4096.npz
+saved v3/ext_ensm_mX_v15_R_408_h4_l_4096.npz
+saved v3/ext_ensm_mX_v15_R_415_h4_l_4096.npz
+saved v3/ext_ensd_dH_base_501_h4_s.npz
+saved v3/ext_ensd_dH_base_508_h4_s.npz
+saved v3/ext_ensd_dH_base_515_h4_s.npz
+saved v3/ext_ensd_dH_base_501_h4_b.npz
+saved v3/ext_ensd_dH_base_508_h4_b.npz
+saved v3/ext_ensd_dH_base_515_h4_b.npz
+saved v3/ext_ensd_dH_base_501_h4_l.npz
+saved v3/ext_ensd_dH_base_508_h4_l.npz
+saved v3/ext_ensd_dH_base_515_h4_l.npz
+saved v3/ext_ensd_dfin_501_h4_s.npz
+saved v3/ext_ensd_dfin_508_h4_s.npz
+saved v3/ext_ensd_dfin_515_h4_s.npz
+saved v3/ext_ensd_dfin_501_h4_b.npz
+saved v3/ext_ensd_dfin_508_h4_b.npz
+saved v3/ext_ensd_dfin_515_h4_b.npz
+saved v3/ext_ensd_dfin_501_h4_l.npz
+saved v3/ext_ensd_dfin_508_h4_l.npz
+saved v3/ext_ensd_dfin_515_h4_l.npz

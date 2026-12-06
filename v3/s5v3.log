@@ -1,0 +1,15 @@
+fault dH_base 00:21
+fault dfin 00:25
+r1 A1_nojitter 00:27
+r1 A2_fixed_k5 00:28
+r1 A4_stride_order 00:29
+r1 A5_margin0 00:30
+r1 A6_skip 00:32
+r1 A7_shared_rail_parents 00:33
+r1 A8_binary_input 00:35
+r1 A9_orig_output 00:36
+loc dH_base 00:42
+loc dfin 00:46
+x3r10 dH_base 00:48
+x3r10 dfin 00:50
+ALLDONE

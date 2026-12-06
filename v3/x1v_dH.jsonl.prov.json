@@ -1,0 +1,46 @@
+{
+ "result": "v3/x1v_dH.jsonl",
+ "time": "2026-12-06 02:52:08 +0900",
+ "argv": [
+  "v3/x1v.py",
+  "dH_base",
+  "/dev/null"
+ ],
+ "cwd": ".",
+ "python": "3.13.18",
+ "env": {
+  "THETA": "3",
+  "GMAX": "1",
+  "NMAX": "127",
+  "NMIN": "2",
+  "SIG0": "8",
+  "SIG1": "0.5",
+  "EVM": "2",
+  "TOKMODE": "4",
+  "TOKK": "1",
+  "TOKMIN": "1",
+  "TSTALL": "0",
+  "ROT": "0",
+  "SLEEP": "3",
+  "KS": "5",
+  "SLEND": "50",
+  "ACCW": "0"
+ },
+ "modules": {
+  "v3/x1v.py": "705821e6e52b9125655ec16e3cd38c0b0e0fae0f1f0a1d358ce04a8da54aff97",
+  "racesim.py": "c11e3b4d4d588015605bfca3d68269efcc5c339e84ca4751b968a44b04d247c5",
+  "golden.py": "a1ade2ecd089834c3f928f6a76e3e3192f734de9726039a9dc85620f00a13cda",
+  "fasthw.py": "ff419f0af1e218007f5c7362b60bbbc3c7ac3d11ae3f4c15148cc96c0f5f1661",
+  "digits.py": "c99eb85a46a8f40c0afd02af2a22411eafb68f744513d8b0ce92be4b4bbd0c11",
+  "dgray.py": "ce7e40103477ab85225e9397a4c659213a9ceb032aaa50e44c61db31bcc8f34d",
+  "fasthw_q15.py": "6fb85eacffa653b86a4626d0f7c920608146e1bafbb91f30fd44ebc0c72286ba",
+  "gen_p2.py": "eb84820a7319d06d669205c071bad12ceb9a85d02030422e0c0d9e907b72b7ec",
+  "d1rtl.py": "b2fd2609003944c7962b6579cff92808954647f3180e8ebdb564cb0ae7b2f77b",
+  "fasthw_f.py": "b76f7b513886a1a4341f0e4bc882467fe9a2b9609f44c2afd82fb381a7adf8ea",
+  "r6_emerge.py": "4f4f40ff0375cabaa8bbdfb4f3ccddc902a2b053dd623417b51648853c5f4f65",
+  "x1_robust.py": "d071055c453fd7aa2693fe29740a080f712419ace53997e526ec2f8486ae0ee7",
+  "tools/prov.py": "90c9de9e0abb3aa604fcf4cd474e8770a99cabf7cd8d589bf5cba3fadd7b8297"
+ },
+ "files": {},
+ "result_sha256": "1429ad48cce5cf5e260a538479a2941f1acd3e463a2655e6320fe343cdbe92c8"
+}

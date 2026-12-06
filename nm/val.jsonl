@@ -1,0 +1,12 @@
+{"enc": "E1", "seed": 101, "split": "val", "edges": 10320, "epochs": 500.0, "sframes": 512923.6, "tie_low": 0.819, "margin_sum": 0.8496}
+{"enc": "E2", "seed": 101, "split": "val", "edges": 10320, "epochs": 500.0, "sframes": 938572.4, "tie_low": 0.6596, "margin_sum": 0.7328}
+{"enc": "E3", "seed": 101, "split": "val", "edges": 10320, "epochs": 500.0, "sframes": 842200.4, "tie_low": 0.7117, "margin_sum": 0.7667}
+{"enc": "E1", "seed": 102, "split": "val", "edges": 10320, "epochs": 500.0, "sframes": 506284.1, "tie_low": 0.8209, "margin_sum": 0.8466}
+{"enc": "E2", "seed": 102, "split": "val", "edges": 10320, "epochs": 500.0, "sframes": 940509.2, "tie_low": 0.7091, "margin_sum": 0.7622}
+{"enc": "E3", "seed": 102, "split": "val", "edges": 10320, "epochs": 500.0, "sframes": 643063.4, "tie_low": 0.7978, "margin_sum": 0.8248}
+{"enc": "E1", "seed": 103, "split": "val", "edges": 10320, "epochs": 500.0, "sframes": 551061.0, "tie_low": 0.8017, "margin_sum": 0.8282}
+{"enc": "E2", "seed": 103, "split": "val", "edges": 10320, "epochs": 500.0, "sframes": 1157637.0, "tie_low": 0.411, "margin_sum": 0.5266}
+{"enc": "E3", "seed": 103, "split": "val", "edges": 10320, "epochs": 500.0, "sframes": 1123957.5, "tie_low": 0.5055, "margin_sum": 0.6321}
+{"enc": "E4", "seed": 101, "split": "val", "edges": 10320, "epochs": 500.0, "sframes": 481713.7, "tie_low": 0.8329, "margin_sum": 0.855}
+{"enc": "E4", "seed": 102, "split": "val", "edges": 10320, "epochs": 500.0, "sframes": 467253.5, "tie_low": 0.8427, "margin_sum": 0.8647}
+{"enc": "E4", "seed": 103, "split": "val", "edges": 10320, "epochs": 500.0, "sframes": 498485.1, "tie_low": 0.8258, "margin_sum": 0.8535}

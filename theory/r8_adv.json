@@ -1,0 +1,722 @@
+[
+ {
+  "n": 4,
+  "k": 1,
+  "K": 3,
+  "seed": 0,
+  "jit": 0.0,
+  "mistakes": 3,
+  "bound": 72
+ },
+ {
+  "n": 4,
+  "k": 1,
+  "K": 3,
+  "seed": 0,
+  "jit": 0.45,
+  "mistakes": 1,
+  "bound": 72
+ },
+ {
+  "n": 4,
+  "k": 1,
+  "K": 3,
+  "seed": 1,
+  "jit": 0.0,
+  "mistakes": 19,
+  "bound": 72
+ },
+ {
+  "n": 4,
+  "k": 1,
+  "K": 3,
+  "seed": 1,
+  "jit": 0.45,
+  "mistakes": 6,
+  "bound": 72
+ },
+ {
+  "n": 4,
+  "k": 1,
+  "K": 3,
+  "seed": 2,
+  "jit": 0.0,
+  "mistakes": 16,
+  "bound": 72
+ },
+ {
+  "n": 4,
+  "k": 1,
+  "K": 3,
+  "seed": 2,
+  "jit": 0.45,
+  "mistakes": 17,
+  "bound": 72
+ },
+ {
+  "n": 4,
+  "k": 1,
+  "K": 3,
+  "seed": 3,
+  "jit": 0.0,
+  "mistakes": 2,
+  "bound": 72
+ },
+ {
+  "n": 4,
+  "k": 1,
+  "K": 3,
+  "seed": 3,
+  "jit": 0.45,
+  "mistakes": 3,
+  "bound": 72
+ },
+ {
+  "n": 4,
+  "k": 1,
+  "K": 3,
+  "seed": 4,
+  "jit": 0.0,
+  "mistakes": 26,
+  "bound": 72
+ },
+ {
+  "n": 4,
+  "k": 1,
+  "K": 3,
+  "seed": 4,
+  "jit": 0.45,
+  "mistakes": 20,
+  "bound": 72
+ },
+ {
+  "n": 4,
+  "k": 1,
+  "K": 3,
+  "seed": 5,
+  "jit": 0.0,
+  "mistakes": 3,
+  "bound": 72
+ },
+ {
+  "n": 4,
+  "k": 1,
+  "K": 3,
+  "seed": 5,
+  "jit": 0.45,
+  "mistakes": 3,
+  "bound": 72
+ },
+ {
+  "n": 4,
+  "k": 1,
+  "K": 3,
+  "seed": 6,
+  "jit": 0.0,
+  "mistakes": 22,
+  "bound": 72
+ },
+ {
+  "n": 4,
+  "k": 1,
+  "K": 3,
+  "seed": 6,
+  "jit": 0.45,
+  "mistakes": 41,
+  "bound": 72
+ },
+ {
+  "n": 4,
+  "k": 1,
+  "K": 3,
+  "seed": 7,
+  "jit": 0.0,
+  "mistakes": 3,
+  "bound": 72
+ },
+ {
+  "n": 4,
+  "k": 1,
+  "K": 3,
+  "seed": 7,
+  "jit": 0.45,
+  "mistakes": 2,
+  "bound": 72
+ },
+ {
+  "n": 5,
+  "k": 2,
+  "K": 4,
+  "seed": 0,
+  "jit": 0.0,
+  "mistakes": 69,
+  "bound": 510
+ },
+ {
+  "n": 5,
+  "k": 2,
+  "K": 4,
+  "seed": 0,
+  "jit": 0.45,
+  "mistakes": 39,
+  "bound": 510
+ },
+ {
+  "n": 5,
+  "k": 2,
+  "K": 4,
+  "seed": 1,
+  "jit": 0.0,
+  "mistakes": 25,
+  "bound": 510
+ },
+ {
+  "n": 5,
+  "k": 2,
+  "K": 4,
+  "seed": 1,
+  "jit": 0.45,
+  "mistakes": 24,
+  "bound": 510
+ },
+ {
+  "n": 5,
+  "k": 2,
+  "K": 4,
+  "seed": 2,
+  "jit": 0.0,
+  "mistakes": 29,
+  "bound": 510
+ },
+ {
+  "n": 5,
+  "k": 2,
+  "K": 4,
+  "seed": 2,
+  "jit": 0.45,
+  "mistakes": 102,
+  "bound": 510
+ },
+ {
+  "n": 5,
+  "k": 2,
+  "K": 4,
+  "seed": 3,
+  "jit": 0.0,
+  "mistakes": 40,
+  "bound": 510
+ },
+ {
+  "n": 5,
+  "k": 2,
+  "K": 4,
+  "seed": 3,
+  "jit": 0.45,
+  "mistakes": 79,
+  "bound": 510
+ },
+ {
+  "n": 5,
+  "k": 2,
+  "K": 4,
+  "seed": 4,
+  "jit": 0.0,
+  "mistakes": 80,
+  "bound": 510
+ },
+ {
+  "n": 5,
+  "k": 2,
+  "K": 4,
+  "seed": 4,
+  "jit": 0.45,
+  "mistakes": 75,
+  "bound": 510
+ },
+ {
+  "n": 5,
+  "k": 2,
+  "K": 4,
+  "seed": 5,
+  "jit": 0.0,
+  "mistakes": 45,
+  "bound": 510
+ },
+ {
+  "n": 5,
+  "k": 2,
+  "K": 4,
+  "seed": 5,
+  "jit": 0.45,
+  "mistakes": 65,
+  "bound": 510
+ },
+ {
+  "n": 5,
+  "k": 2,
+  "K": 4,
+  "seed": 6,
+  "jit": 0.0,
+  "mistakes": 153,
+  "bound": 510
+ },
+ {
+  "n": 5,
+  "k": 2,
+  "K": 4,
+  "seed": 6,
+  "jit": 0.45,
+  "mistakes": 168,
+  "bound": 510
+ },
+ {
+  "n": 5,
+  "k": 2,
+  "K": 4,
+  "seed": 7,
+  "jit": 0.0,
+  "mistakes": 171,
+  "bound": 510
+ },
+ {
+  "n": 5,
+  "k": 2,
+  "K": 4,
+  "seed": 7,
+  "jit": 0.45,
+  "mistakes": 157,
+  "bound": 510
+ },
+ {
+  "n": 6,
+  "k": 2,
+  "K": 6,
+  "seed": 0,
+  "jit": 0.0,
+  "mistakes": 6,
+  "bound": 1022
+ },
+ {
+  "n": 6,
+  "k": 2,
+  "K": 6,
+  "seed": 0,
+  "jit": 0.45,
+  "mistakes": 3,
+  "bound": 1022
+ },
+ {
+  "n": 6,
+  "k": 2,
+  "K": 6,
+  "seed": 1,
+  "jit": 0.0,
+  "mistakes": 258,
+  "bound": 1022
+ },
+ {
+  "n": 6,
+  "k": 2,
+  "K": 6,
+  "seed": 1,
+  "jit": 0.45,
+  "mistakes": 243,
+  "bound": 1022
+ },
+ {
+  "n": 6,
+  "k": 2,
+  "K": 6,
+  "seed": 2,
+  "jit": 0.0,
+  "mistakes": 618,
+  "bound": 1022
+ },
+ {
+  "n": 6,
+  "k": 2,
+  "K": 6,
+  "seed": 2,
+  "jit": 0.45,
+  "mistakes": 544,
+  "bound": 1022
+ },
+ {
+  "n": 6,
+  "k": 2,
+  "K": 6,
+  "seed": 3,
+  "jit": 0.0,
+  "mistakes": 296,
+  "bound": 1022
+ },
+ {
+  "n": 6,
+  "k": 2,
+  "K": 6,
+  "seed": 3,
+  "jit": 0.45,
+  "mistakes": 257,
+  "bound": 1022
+ },
+ {
+  "n": 6,
+  "k": 2,
+  "K": 6,
+  "seed": 4,
+  "jit": 0.0,
+  "mistakes": 113,
+  "bound": 1022
+ },
+ {
+  "n": 6,
+  "k": 2,
+  "K": 6,
+  "seed": 4,
+  "jit": 0.45,
+  "mistakes": 79,
+  "bound": 1022
+ },
+ {
+  "n": 6,
+  "k": 2,
+  "K": 6,
+  "seed": 5,
+  "jit": 0.0,
+  "mistakes": 114,
+  "bound": 1022
+ },
+ {
+  "n": 6,
+  "k": 2,
+  "K": 6,
+  "seed": 5,
+  "jit": 0.45,
+  "mistakes": 71,
+  "bound": 1022
+ },
+ {
+  "n": 6,
+  "k": 2,
+  "K": 6,
+  "seed": 6,
+  "jit": 0.0,
+  "mistakes": 187,
+  "bound": 1022
+ },
+ {
+  "n": 6,
+  "k": 2,
+  "K": 6,
+  "seed": 6,
+  "jit": 0.45,
+  "mistakes": 222,
+  "bound": 1022
+ },
+ {
+  "n": 6,
+  "k": 2,
+  "K": 6,
+  "seed": 7,
+  "jit": 0.0,
+  "mistakes": 180,
+  "bound": 1022
+ },
+ {
+  "n": 6,
+  "k": 2,
+  "K": 6,
+  "seed": 7,
+  "jit": 0.45,
+  "mistakes": 195,
+  "bound": 1022
+ },
+ {
+  "n": 5,
+  "k": 3,
+  "K": 5,
+  "seed": 0,
+  "jit": 0.0,
+  "mistakes": 9,
+  "bound": 1572
+ },
+ {
+  "n": 5,
+  "k": 3,
+  "K": 5,
+  "seed": 0,
+  "jit": 0.45,
+  "mistakes": 6,
+  "bound": 1572
+ },
+ {
+  "n": 5,
+  "k": 3,
+  "K": 5,
+  "seed": 1,
+  "jit": 0.0,
+  "mistakes": 190,
+  "bound": 1572
+ },
+ {
+  "n": 5,
+  "k": 3,
+  "K": 5,
+  "seed": 1,
+  "jit": 0.45,
+  "mistakes": 152,
+  "bound": 1572
+ },
+ {
+  "n": 5,
+  "k": 3,
+  "K": 5,
+  "seed": 2,
+  "jit": 0.0,
+  "mistakes": 95,
+  "bound": 1572
+ },
+ {
+  "n": 5,
+  "k": 3,
+  "K": 5,
+  "seed": 2,
+  "jit": 0.45,
+  "mistakes": 107,
+  "bound": 1572
+ },
+ {
+  "n": 5,
+  "k": 3,
+  "K": 5,
+  "seed": 3,
+  "jit": 0.0,
+  "mistakes": 88,
+  "bound": 1572
+ },
+ {
+  "n": 5,
+  "k": 3,
+  "K": 5,
+  "seed": 3,
+  "jit": 0.45,
+  "mistakes": 99,
+  "bound": 1572
+ },
+ {
+  "n": 5,
+  "k": 3,
+  "K": 5,
+  "seed": 4,
+  "jit": 0.0,
+  "mistakes": 105,
+  "bound": 1572
+ },
+ {
+  "n": 5,
+  "k": 3,
+  "K": 5,
+  "seed": 4,
+  "jit": 0.45,
+  "mistakes": 94,
+  "bound": 1572
+ },
+ {
+  "n": 5,
+  "k": 3,
+  "K": 5,
+  "seed": 5,
+  "jit": 0.0,
+  "mistakes": 33,
+  "bound": 1572
+ },
+ {
+  "n": 5,
+  "k": 3,
+  "K": 5,
+  "seed": 5,
+  "jit": 0.45,
+  "mistakes": 44,
+  "bound": 1572
+ },
+ {
+  "n": 5,
+  "k": 3,
+  "K": 5,
+  "seed": 6,
+  "jit": 0.0,
+  "mistakes": 133,
+  "bound": 1572
+ },
+ {
+  "n": 5,
+  "k": 3,
+  "K": 5,
+  "seed": 6,
+  "jit": 0.45,
+  "mistakes": 139,
+  "bound": 1572
+ },
+ {
+  "n": 5,
+  "k": 3,
+  "K": 5,
+  "seed": 7,
+  "jit": 0.0,
+  "mistakes": 165,
+  "bound": 1572
+ },
+ {
+  "n": 5,
+  "k": 3,
+  "K": 5,
+  "seed": 7,
+  "jit": 0.45,
+  "mistakes": 124,
+  "bound": 1572
+ },
+ {
+  "n": 6,
+  "k": 3,
+  "K": 8,
+  "seed": 0,
+  "jit": 0.0,
+  "mistakes": 309,
+  "bound": 4194
+ },
+ {
+  "n": 6,
+  "k": 3,
+  "K": 8,
+  "seed": 0,
+  "jit": 0.45,
+  "mistakes": 298,
+  "bound": 4194
+ },
+ {
+  "n": 6,
+  "k": 3,
+  "K": 8,
+  "seed": 1,
+  "jit": 0.0,
+  "mistakes": 185,
+  "bound": 4194
+ },
+ {
+  "n": 6,
+  "k": 3,
+  "K": 8,
+  "seed": 1,
+  "jit": 0.45,
+  "mistakes": 265,
+  "bound": 4194
+ },
+ {
+  "n": 6,
+  "k": 3,
+  "K": 8,
+  "seed": 2,
+  "jit": 0.0,
+  "mistakes": 538,
+  "bound": 4194
+ },
+ {
+  "n": 6,
+  "k": 3,
+  "K": 8,
+  "seed": 2,
+  "jit": 0.45,
+  "mistakes": 639,
+  "bound": 4194
+ },
+ {
+  "n": 6,
+  "k": 3,
+  "K": 8,
+  "seed": 3,
+  "jit": 0.0,
+  "mistakes": 630,
+  "bound": 4194
+ },
+ {
+  "n": 6,
+  "k": 3,
+  "K": 8,
+  "seed": 3,
+  "jit": 0.45,
+  "mistakes": 459,
+  "bound": 4194
+ },
+ {
+  "n": 6,
+  "k": 3,
+  "K": 8,
+  "seed": 4,
+  "jit": 0.0,
+  "mistakes": 402,
+  "bound": 4194
+ },
+ {
+  "n": 6,
+  "k": 3,
+  "K": 8,
+  "seed": 4,
+  "jit": 0.45,
+  "mistakes": 425,
+  "bound": 4194
+ },
+ {
+  "n": 6,
+  "k": 3,
+  "K": 8,
+  "seed": 5,
+  "jit": 0.0,
+  "mistakes": 419,
+  "bound": 4194
+ },
+ {
+  "n": 6,
+  "k": 3,
+  "K": 8,
+  "seed": 5,
+  "jit": 0.45,
+  "mistakes": 400,
+  "bound": 4194
+ },
+ {
+  "n": 6,
+  "k": 3,
+  "K": 8,
+  "seed": 6,
+  "jit": 0.0,
+  "mistakes": 472,
+  "bound": 4194
+ },
+ {
+  "n": 6,
+  "k": 3,
+  "K": 8,
+  "seed": 6,
+  "jit": 0.45,
+  "mistakes": 461,
+  "bound": 4194
+ },
+ {
+  "n": 6,
+  "k": 3,
+  "K": 8,
+  "seed": 7,
+  "jit": 0.0,
+  "mistakes": 399,
+  "bound": 4194
+ },
+ {
+  "n": 6,
+  "k": 3,
+  "K": 8,
+  "seed": 7,
+  "jit": 0.45,
+  "mistakes": 290,
+  "bound": 4194
+ }
+]

@@ -1,0 +1,9 @@
+{"seed": 101, "case": "k2_cut1", "same": 1080, "E": 1080, "ep_same": true, "sf_same": true}
+{"seed": 101, "case": "k5_cut1+2", "same": 1080, "E": 1080, "ep_same": true, "sf_same": true}
+{"seed": 101, "case": "skew_cut1", "same": 51, "E": 1080, "ep_same": true, "sf_same": false}
+{"seed": 102, "case": "k2_cut1", "same": 1080, "E": 1080, "ep_same": true, "sf_same": true}
+{"seed": 102, "case": "k5_cut1+2", "same": 1080, "E": 1080, "ep_same": true, "sf_same": true}
+{"seed": 102, "case": "skew_cut1", "same": 38, "E": 1080, "ep_same": true, "sf_same": false}
+{"seed": 103, "case": "k2_cut1", "same": 1080, "E": 1080, "ep_same": true, "sf_same": true}
+{"seed": 103, "case": "k5_cut1+2", "same": 1080, "E": 1080, "ep_same": true, "sf_same": true}
+{"seed": 103, "case": "skew_cut1", "same": 31, "E": 1080, "ep_same": true, "sf_same": false}

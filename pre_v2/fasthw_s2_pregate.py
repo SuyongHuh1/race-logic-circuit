@@ -1,0 +1,229 @@
+"""S2 (v3): hardware-approximation variants on top of fasthw (same rule, order, eval, EVM).
+nmode 0 = slot jitter from per-cell xorshift slices (= fasthw when R=1)
+      1 = rounded Gaussian per edge, sigma schedule 8 -> 1 ticks (float model's schedule)
+      2 = rounded Gaussian shared per receiving cell (neuron-shared phase)
+      3 = B3 stochastic ticks per edge: arrival = d + NegBin(d, p), 1-p: 0.9 -> 0.025, train margin (tw-tr)*p < M
+R     = time resolution multiplier (R=16 ~ continuous-time limit: delays/latencies/margins/steps scaled by R,
+        noise drawn at 1/R tick resolution; ties become rare). Delay range and step size unchanged in tick units."""
+import numpy as np, os as _os
+from numba import njit
+from golden import k_table, GSEED, N_MIN, N_MAX, T_LATE, G_MAX
+EVM = int(_os.environ.get('EVM', '0'))
+TOKMODE = int(_os.environ.get('TOKMODE', 0)); TOKK = int(_os.environ.get('TOKK', 3)); TOKA = float(_os.environ.get('TOKA', 0.2)); TOKMIN = int(_os.environ.get('TOKMIN', 2))
+EMAB = int(_os.environ.get('EMAB', 0)); EMAS = int(_os.environ.get('EMAS', 2)); CELLTOK = int(_os.environ.get('CELLTOK', 0)); ESC = int(_os.environ.get('ESC', 0)); TSTALL = int(_os.environ.get('TSTALL', 0)); TRUP = int(_os.environ.get('TRUP', 0)); TBOOST = int(_os.environ.get('TBOOST', 0))   # EMAB>0: integer EMA with EMAB bits, alpha = 2^-EMAS
+M32 = np.uint64(0xFFFFFFFF)
+
+@njit(cache=False)
+def _xs(x):
+    x = x ^ ((x << np.uint64(13)) & M32); x = x ^ (x >> np.uint64(17)); x = x ^ ((x << np.uint64(5)) & M32)
+    return x & M32
+
+@njit(cache=False)
+def _fwd(X, i, nin, nsrc, ncell, src, fan, theta, dly, xs, xs2, maskv, nmode, R, sig, p, t, cause, a, tl, rmode):
+    for c in range(ncell):
+        xs[c] = _xs(xs[c]); xs2[c] = _xs(xs2[c])
+    for q in range(nsrc + ncell):
+        t[q] = 1 << 50
+    for b in range(nin):
+        if X[i, b]:
+            t[2 * b] = 0; t[2 * b + 1] = tl * R
+        else:
+            t[2 * b] = tl * R; t[2 * b + 1] = 0
+    t[2 * nin] = 0
+    for c in range(ncell):
+        mask = maskv[c]
+        f = fan[c]
+        shared = 0
+        if nmode == 2 and sig > 0:
+            shared = np.int64(np.round(np.random.normal(0.0, sig) * R))
+        if nmode == 3 and rmode == 1 and p < 1.0:
+            shared = -1
+        for e in range(f):
+            r = 0
+            if nmode == 0:
+                if rmode == 2:
+                    r = np.int64(np.floor(np.random.random() * (mask + 1) * R)) if mask > 0 else 0
+                elif R == 1 and rmode == 1:
+                    r = np.int64(xs[c] & np.uint64(31)) & mask
+                elif R == 1:
+                    if e < 6:
+                        r = np.int64((xs[c] >> np.uint64(5 * e)) & np.uint64(31)) & mask
+                    else:
+                        r = np.int64((xs2[c] >> np.uint64(5 * (e - 6))) & np.uint64(31)) & mask
+                elif mask > 0:
+                    if rmode == 1:
+                        if e == 0:
+                            shared = np.int64(np.floor(np.random.random() * (mask + 1) * R))
+                        r = shared
+                    else:
+                        r = np.int64(np.floor(np.random.random() * (mask + 1) * R))
+            elif nmode == 1:
+                if sig > 0:
+                    r = np.int64(np.round(np.random.normal(0.0, sig) * R))
+            elif nmode == 2:
+                r = shared
+            else:
+                if p < 1.0:
+                    dd = dly[c, e] // R
+                    r = np.int64(np.random.negative_binomial(dd, p)) * R
+            a[e] = t[src[c, e]] + dly[c, e] + r
+        th = theta[c]; used = 0; best_e = 0
+        for k in range(th):
+            bv = 1 << 62; be = -1
+            for e in range(f):
+                if (used >> e) & 1:
+                    continue
+                if a[e] < bv:
+                    bv = a[e]; be = e
+            used |= (1 << be); best_e = be
+        cause[c] = best_e; t[nsrc + c] = a[best_e]
+
+@njit(cache=False)
+def _train(X, Y, nin, nout, nsrc, ncell, src, fan, theta, dly, xs, xs2, outn, ks, sigs, ps, epochs, nmode, R, margin, evm, eval_every, gseed, nseed, tl, nmin, nmax, gmax, rmode, order, accw, kshift, kcap):
+    np.random.seed(nseed)
+    maskv = np.zeros(ncell, np.int64); zmask = np.zeros(ncell, np.int64); emac = np.ones(ncell); ctok = np.zeros(ncell, np.int64); best = -1; since = 0; escd = False
+    N = X.shape[0]
+    t = np.zeros(nsrc + ncell, np.int64); cause = np.zeros(ncell, np.int64); a = np.zeros(src.shape[1], np.int64)
+    g = np.zeros(nsrc + ncell, np.int64); gx = np.uint64(gseed); hits = 0; ep_done = epochs - 1
+    perm = np.arange(N)
+    ema = 1.0; emai = np.int64(1) << EMAB; nsh = 0
+    tmin = N + 1; tsince = 0; boost = False
+    while (np.int64(1) << nsh) < N:
+        nsh += 1
+    kk = TOKK - kshift; kmin = TOKMIN - kshift
+    if kmin < 1:
+        kmin = 1
+    for ep in range(epochs):
+        gx = _xs(gx)
+        st = np.int64(gx & np.uint64(N - 1))
+        sd = 2 * np.int64((gx >> np.uint64(8)) & np.uint64(N // 2 - 1)) + 1 if N > 1 else 1
+        k = ks[ep]
+        if not escd and k > kcap:
+            k = kcap
+        if TOKMODE > 0:
+            if EMAB > 0:
+                k = np.int64(-((-kk * emai) >> EMAB))   # ceil(kk * emai / 2^EMAB)
+                if TRUP > 0:
+                    k = np.int64(((kk * emai) >> EMAB) + 1) if emai > 0 else np.int64(0)
+            else:
+                k = np.int64(np.ceil(kk * ema - 1e-9))
+            if k > kk:
+                k = kk
+            if k > 0 and k < kmin:
+                k = kmin
+            if boost and k > 0:
+                k = kk + TBOOST
+        for c in range(ncell):
+            maskv[c] = (1 << k) - 1
+        if CELLTOK > 0:
+            for c in range(ncell):
+                kc = np.int64(np.ceil(kk * emac[c] - 1e-9))
+                if kc > kk:
+                    kc = kk
+                if kc > 0 and kc < kmin:
+                    kc = kmin
+                maskv[c] = (1 << kc) - 1
+                ctok[c] = 0
+        mask = (1 << k) - 1; sg = sigs[ep]; pp = ps[ep]
+        etok = 0
+        if order == 2:
+            perm = np.random.permutation(N)
+        for j in range(N):
+            i = (st + sd * j) % N if order == 0 else (perm[j] if order == 2 else j)
+            _fwd(X, i, nin, nsrc, ncell, src, fan, theta, dly, xs, xs2, maskv, nmode, R, sg, pp, t, cause, a, tl, rmode)
+            any_tok = False
+            for q in range(nsrc + ncell):
+                g[q] = 0
+            for b in range(nout):
+                n1 = outn[2 * b]; n0 = outn[2 * b + 1]
+                if Y[i, b]:
+                    r = n1; w = n0
+                else:
+                    r = n0; w = n1
+                gap = t[w] - t[r]
+                if nmode == 3:
+                    bad = gap * pp < margin * R
+                else:
+                    bad = gap < margin * R
+                if bad:
+                    g[r] += 1; g[w] -= 1; any_tok = True
+                    if accw > 0:
+                        lim = 1 << (accw - 1)
+                        g[r] = min(max(g[r], -lim), lim - 1); g[w] = min(max(g[w], -lim), lim - 1)
+            if any_tok:
+                etok += 1
+                for c in range(ncell - 1, -1, -1):
+                    gc = min(max(g[nsrc + c], -gmax), gmax)
+                    if gc == 0:
+                        continue
+                    ctok[c] += 1
+                    jj = cause[c]
+                    nv = dly[c, jj] - gc * R
+                    dly[c, jj] = min(max(nv, nmin * R), nmax * R)
+                    g[src[c, jj]] += gc
+                    if accw > 0:
+                        lim = 1 << (accw - 1)
+                        g[src[c, jj]] = min(max(g[src[c, jj]], -lim), lim - 1)
+        if TSTALL > 0:
+            if etok < tmin:
+                tmin = etok; tsince = 0; boost = False
+            else:
+                tsince += 1
+                if tsince >= TSTALL:
+                    boost = True
+        if EMAB > 0:
+            ri = (np.int64(etok) << EMAB) >> nsh
+            emai = emai + ((ri - emai) >> EMAS) if ri >= emai else emai - ((emai - ri + (np.int64(1) << EMAS) - 1) >> EMAS)
+        else:
+            ema = (1.0 - TOKA) * ema + TOKA * etok / N
+        if CELLTOK > 0:
+            for c in range(ncell):
+                emac[c] = (1.0 - TOKA) * emac[c] + TOKA * ctok[c] / N
+        if ep % eval_every == 0 or ep == epochs - 1:
+            hits = 0
+            for i in range(N):
+                _fwd(X, i, nin, nsrc, ncell, src, fan, theta, dly, xs, xs2, zmask, 0 if nmode == 0 else 1, R, 0.0, 1.0, t, cause, a, tl, rmode)
+                ok = True
+                for b in range(nout):
+                    n1 = outn[2 * b]; n0 = outn[2 * b + 1]
+                    if Y[i, b]:
+                        r = n1; w = n0
+                    else:
+                        r = n0; w = n1
+                    if (evm == 0 and not (t[r] < t[w])) or (evm > 0 and t[w] - t[r] < evm * R):
+                        ok = False
+                if ok:
+                    hits += 1
+            if hits == N:
+                ep_done = ep
+                break
+            if hits > best:
+                best = hits; since = 0
+            else:
+                since += 1
+                if ESC > 0 and since >= ESC:
+                    escd = True
+    return hits, ep_done
+
+def train_s2(net, X, Y, epochs, nmode=0, R=1, margin=6, eval_every=5, nseed=0, Q=1, nmax=None, rmode=0, order=0, accw=0, kcap=99):
+    """Q = coarser time unit (1 unit = Q ticks): latencies, delay range, init, margins and jitter bits all divided by Q."""
+    X = np.asarray(X, np.int64); Y = np.asarray(Y, np.int64)
+    ncell = net.n_cells; F = max(len(s) for s in net.src)
+    nmx = N_MAX if nmax is None else nmax
+    lo, hi = max(1, int(round(N_MIN / Q))), int(nmx // Q)
+    src = np.zeros((ncell, F), np.int64); dly = np.zeros((ncell, F), np.int64)
+    fan = np.array([len(s) for s in net.src], np.int64)
+    for c in range(ncell):
+        src[c, :fan[c]] = net.src[c]
+        dly[c, :fan[c]] = np.clip(np.round(np.asarray(net.dly[c]) / Q), lo, hi).astype(np.int64) * R
+    sh = int(round(np.log2(Q)))
+    ks = np.maximum(np.array(k_table(epochs), np.int64) - sh, 0)   # kcap applied in _train (ESC can lift it)
+    f = np.arange(epochs) / max(1, epochs - 1)
+    s0, s1 = float(_os.environ.get('SIG0', 8.0)), float(_os.environ.get('SIG1', 1.0))
+    sigs = s0 * (s1 / s0) ** f / Q
+    ps = 1.0 - 0.9 * (0.025 / 0.9) ** f
+    mg = int(np.ceil(margin / Q)); ev = int(np.ceil(EVM / Q)) if EVM > 0 else 0
+    hits, ep = _train(X, Y, net.n_bits_in, net.n_bits_out, net.n_src, ncell, src, fan, np.array(net.theta, np.int64), dly,
+                      np.array(net.xs, np.uint64), np.array(net.xs2, np.uint64), np.array(net.out_nodes, np.int64),
+                      ks, sigs, ps, epochs, nmode, R, mg, ev, eval_every, GSEED, nseed, int(T_LATE // Q), lo, hi, G_MAX, rmode, order, accw, sh, kcap)
+    return dict(hits=int(hits), N=len(X), ok=int(hits) == len(X), epochs=int(ep) + 1)

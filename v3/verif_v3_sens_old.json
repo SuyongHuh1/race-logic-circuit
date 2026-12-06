@@ -1,0 +1,14 @@
+{
+ "xor": {
+  "injections": 200,
+  "window": 50,
+  "fire_cause_detect_same_frame": 0.195,
+  "fire_cause_detect_within_window": 0.57
+ },
+ "parity3": {
+  "injections": 200,
+  "window": 50,
+  "fire_cause_detect_same_frame": 0.19,
+  "fire_cause_detect_within_window": 0.82
+ }
+}

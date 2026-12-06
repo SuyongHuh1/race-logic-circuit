@@ -1,0 +1,65 @@
+Info: *******************************************************************
+Info: Running Quartus Prime Signal Tap
+    Info: Version 20.1.0 Build 711 06/05/2020 SJ Lite Edition
+    Info: Copyright (C) 2020  Intel Corporation. All rights reserved.
+    Info: Your use of Intel Corporation's design tools, logic functions 
+    Info: and other software and tools, and any partner logic 
+    Info: functions, and any output files from any of the foregoing 
+    Info: (including device programming or simulation files), and any 
+    Info: associated documentation or information are expressly subject 
+    Info: to the terms and conditions of the Intel Program License 
+    Info: Subscription Agreement, the Intel Quartus Prime License Agreement,
+    Info: the Intel FPGA IP License Agreement, or other applicable license
+    Info: agreement, including, without limitation, that your use is for
+    Info: the sole purpose of programming logic devices manufactured by
+    Info: Intel and sold by Intel or its authorized distributors.  Please
+    Info: refer to the applicable agreement for further details, at
+    Info: https://fpgasoftware.intel.com/eula.
+    Info: Processing started: Sun Dec 06 19:34:28 2026
+Info: Command: quartus_stp -t C:/Users/impact/Documents/race_fpga/fpga_runs/run_ovr_multi.tcl nmv3s101 nmv3s102 nmv3s103
+Info: Quartus(args): nmv3s101 nmv3s102 nmv3s103
+------------------------------------------------
+ERROR: An internal Tcl interpreter error occurred.
+
+    while executing
+"read_probe_data -instance_index 0 -value_in_hex"
+    (procedure "probe" line 1)
+    invoked from within
+"probe"
+    ("foreach" body line 18)
+    invoked from within
+"foreach tag $argv {
+set d "$root/$tag"; cd $d
+set TOT [string trim [read [open "$d/tot.txt"]]]
+L "$tag: compile"
+if {[catch {exec "$qbin/quartus_sh.ex..."
+    (file "C:/Users/impact/Documents/race_fpga/fpga_runs/run_ovr_multi.tcl" line 9)
+------------------------------------------------
+Error (23031): Evaluation of Tcl script C:/Users/impact/Documents/race_fpga/fpga_runs/run_ovr_multi.tcl unsuccessful
+Error: Quartus Prime Signal Tap was unsuccessful. 1 error, 0 warnings
+    Error: Peak virtual memory: 4541 megabytes
+    Error: Processing ended: Sun Dec 06 19:52:53 2026
+    Error: Elapsed time: 00:18:25
+    Error: Total CPU time (on all processors): 00:00:03
+
+*** Fatal Error: Access Violation at 0X00007FFED6670700
+Module: quartus_stp.exe
+Stack Trace:
+    0x106ff: AJI_OPEN_JS::close_device + 0x36f (jtag_client)
+     0x12b3: HAPI_SMO_HUB::~HAPI_SMO_HUB + 0x73 (sld_hapi)
+     0x1217: HAPI_SMO_DEVICE::~HAPI_SMO_DEVICE + 0xa7 (sld_hapi)
+     0x1344: HAPI_SMO_MANAGER::~HAPI_SMO_MANAGER + 0x44 (sld_hapi)
+     0x54d7: _CRT_INIT + 0xeb (sld_hapi)
+     0x5759: __DllMainCRTStartup + 0xe1 (sld_hapi)
+   0x121479: RtlWow64SuspendThread + 0xc509 (ntdll)
+    0x1b2e2: RtlRaiseException + 0x1532 (ntdll)
+    0xcb08e: LdrShutdownProcess + 0x17e (ntdll)
+    0xc9d9d: RtlExitUserProcess + 0x9d (ntdll)
+    0x417aa: FatalExit + 0xa (KERNEL32)
+    0x229a6: _initterm_e + 0x21a (MSVCR120)
+     0x4501: __tmainCRTStartup + 0x125 (quartus_stp)
+    0x2dda6: BaseThreadInitThunk + 0x16 (KERNEL32)
+    0xc9c5b: RtlUserThreadStart + 0x2b (ntdll)
+
+End-trace
+

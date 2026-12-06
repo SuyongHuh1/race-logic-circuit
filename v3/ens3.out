@@ -1,0 +1,6 @@
+saved v3/ext_ensd_dH_base_small.npz
+d_small {'lr': 0.003, 'alpha': 0.01, 'epochs': 300}
+saved v3/ext_ensm_mV3p_nR_201_n1024.npz
+m_n1024 {'lr': 0.003, 'alpha': 0.01, 'epochs': 300}
+saved v3/ext_ensm_mV3p_nR_201_large.npz
+m_large {'lr': 0.003, 'alpha': 0.01, 'epochs': 100}

@@ -1,0 +1,7 @@
+r2_results.json identical
+v3/v10_gate_m.jsonl 1 old rows, 1 new rows, 0 differ, 0 missing, 0 extra
+v3/v10_gate_d.jsonl 30 old rows, 30 new rows, 0 differ, 0 missing, 0 extra
+v3/v10_hw_d.jsonl 60 old rows, 60 new rows, 0 differ, 0 missing, 0 extra
+v3/v10_hw_c.jsonl 6420 old rows, 6420 new rows, 0 differ, 0 missing, 0 extra
+v3/v10_hw_n.jsonl 6420 old rows, 6420 new rows, 0 differ, 0 missing, 0 extra
+V11 MATCH

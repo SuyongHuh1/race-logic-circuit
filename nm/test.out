@@ -1,0 +1,6 @@
+{'enc': 'E1', 'seed': 101, 'split': 'val', 'edges': 10320, 'epochs': 0.0, 'sframes': 0.0, 'tie_low': 0.819, 'margin_sum': 0.8496, 'test_tie_low': 0.8126, 'test_margin_sum': 0.8401}
+{'enc': 'E1', 'seed': 102, 'split': 'val', 'edges': 10320, 'epochs': 0.0, 'sframes': 0.0, 'tie_low': 0.8209, 'margin_sum': 0.8466, 'test_tie_low': 0.8151, 'test_margin_sum': 0.8388}
+{'enc': 'E1', 'seed': 103, 'split': 'val', 'edges': 10320, 'epochs': 0.0, 'sframes': 0.0, 'tie_low': 0.8017, 'margin_sum': 0.8282, 'test_tie_low': 0.8008, 'test_margin_sum': 0.8225}
+{'enc': 'E1', 'seed': 104, 'split': 'val', 'edges': 10320, 'epochs': 500.0, 'sframes': 546653.7, 'tie_low': 0.8041, 'margin_sum': 0.8348, 'test_tie_low': 0.7956, 'test_margin_sum': 0.8245}
+{'enc': 'E1', 'seed': 105, 'split': 'val', 'edges': 10320, 'epochs': 500.0, 'sframes': 527993.8, 'tie_low': 0.8128, 'margin_sum': 0.8437, 'test_tie_low': 0.8099, 'test_margin_sum': 0.8389}
+{'enc': 'E1', 'seed': 106, 'split': 'val', 'edges': 10320, 'epochs': 500.0, 'sframes': 479233.2, 'tie_low': 0.8411, 'margin_sum': 0.8618, 'test_tie_low': 0.8388, 'test_margin_sum': 0.8586}

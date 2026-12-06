@@ -1,0 +1,50 @@
+{
+ "truth_tables": {
+  "n": 330,
+  "epochs_ratio_geomean": 1.246,
+  "frames_ratio_geomean": 1.695,
+  "frames_ratio_median": 1.74
+ },
+ "board_xor": {
+  "v15_us": [
+   68.81,
+   183.44,
+   59.540000000000006,
+   401.6,
+   106.5
+  ],
+  "v3_us": [
+   325.71000000000004,
+   314.3,
+   227.09,
+   296.76,
+   355.71000000000004
+  ],
+  "ratio_geomean": 2.38,
+  "ratio_of_medians": 2.95,
+  "v15_median": 106.5,
+  "v3_median": 314.3
+ },
+ "board_parity3": {
+  "v15_us": [
+   161.4,
+   271.7,
+   390.43,
+   548.88,
+   330.77
+  ],
+  "v3_us": [
+   169.99,
+   481.13,
+   473.73,
+   406.8,
+   710.77
+  ],
+  "ratio_geomean": 1.29,
+  "ratio_of_medians": 1.43,
+  "v15_median": 330.77,
+  "v3_median": 473.73
+ },
+ "digits_frames_ratio": 1.26,
+ "mnist_frames_ratio": 1.187
+}

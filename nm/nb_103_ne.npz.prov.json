@@ -1,0 +1,47 @@
+{
+ "result": "nb_103_ne.npz",
+ "time": "2026-12-06 19:30:13 +0900",
+ "argv": [
+  "nm_board.py",
+  "E1",
+  "103",
+  "/dev/null"
+ ],
+ "cwd": "nm",
+ "python": "3.13.18",
+ "env": {
+  "THETA": "3",
+  "GMAX": "3",
+  "NMAX": "127",
+  "NMIN": "2",
+  "SIG0": "8",
+  "SIG1": "0.5",
+  "EVM": "2",
+  "TOKMODE": "4",
+  "TOKK": "1",
+  "TOKMIN": "1",
+  "TSTALL": "0",
+  "ROT": "0",
+  "SLEEP": "3",
+  "KS": "5",
+  "SLEND": "50",
+  "ACCW": "0"
+ },
+ "modules": {
+  "nm/nm_board.py": "6e3d45b9c7011cb851ed95cc7ef86e42919b131837bde71590f24274aa50e2a6",
+  "racesim.py": "c11e3b4d4d588015605bfca3d68269efcc5c339e84ca4751b968a44b04d247c5",
+  "golden.py": "a1ade2ecd089834c3f928f6a76e3e3192f734de9726039a9dc85620f00a13cda",
+  "fasthw_q15.py": "438adbae55eb212f6387673a705568c5ab6342c6c5ed44183a8afa43ae595c05",
+  "fasthw.py": "ff419f0af1e218007f5c7362b60bbbc3c7ac3d11ae3f4c15148cc96c0f5f1661",
+  "digits.py": "c99eb85a46a8f40c0afd02af2a22411eafb68f744513d8b0ce92be4b4bbd0c11",
+  "mnist_size.py": "76ca8bb9feba393e80ba7538c71872fc408340d06a842b7555079934a8c15eb0",
+  "gen_p2.py": "4900b3c817ebc863a6964f47bc44acd1eaac76436002e0262394134bcc2a72cd",
+  "mnist_ovr2.py": "357f2c47d4c640bdf66bad28d707ea2b65962e50385c5afd9eda1c58f21fa9cb",
+  "mn_rtl.py": "08d52225d0e0709f93f43ab5f3a0c7635383886cdc089028b9a6aa10400922ac",
+  "race_judge.py": "6c13fd88c1a7b77c9a2903df6337b67588781aa95384ed0ebfd6fcea3b7e581c",
+  "nm/nm_run.py": "f4b93907b0afe29be93f162ab0ffbcc327e31bb7e2901735ccc455dab4cd5d0f",
+  "tools/prov.py": "8a726c47836c3a090eb965e09473d66e5a5e98cada8162d13a7e65562e3dd96f"
+ },
+ "files": {},
+ "result_sha256": "67cd63b4def1b36d5c2fa1c9ecee478ff4feba5e6050a10784242cb7a818b4be"
+}

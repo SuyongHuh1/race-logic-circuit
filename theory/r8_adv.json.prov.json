@@ -1,0 +1,17 @@
+{
+ "result": "theory/r8_adv.json",
+ "time": "2026-12-06 12:24:49 +0900",
+ "argv": [
+  "r8_check.py",
+  "adv"
+ ],
+ "cwd": "theory",
+ "python": "3.13.18",
+ "env": {},
+ "modules": {
+  "theory/r8_check.py": "1de87ec6a6a4f3ffd5aeda4008c7d69254a3563ca7c2ee317cc0b764c04e5595",
+  "tools/prov.py": "90c9de9e0abb3aa604fcf4cd474e8770a99cabf7cd8d589bf5cba3fadd7b8297"
+ },
+ "files": {},
+ "result_sha256": "5961694a6403a7adbb221a07cc6ff7db1b58ace49ba091bf2daf24780ff0fbc9"
+}

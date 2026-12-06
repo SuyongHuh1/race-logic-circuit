@@ -1,0 +1,23 @@
+{
+ "101": {
+  "n": 1080,
+  "equal_delays": 1080,
+  "same_tok": true,
+  "same_sleep": true,
+  "tok": 37185
+ },
+ "102": {
+  "n": 1080,
+  "equal_delays": 1080,
+  "same_tok": true,
+  "same_sleep": true,
+  "tok": 38766
+ },
+ "103": {
+  "n": 1080,
+  "equal_delays": 1080,
+  "same_tok": true,
+  "same_sleep": true,
+  "tok": 35000
+ }
+}

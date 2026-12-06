@@ -1,0 +1,43 @@
+{
+ "mV3p_nR": {
+  "seeds": [
+   301,
+   330
+  ],
+  "sets_maxnorm": [
+   0.9227,
+   0.9181,
+   0.9217
+  ],
+  "mean_maxnorm": 0.9208333333333334,
+  "sets_rawsum": [
+   0.9216,
+   0.9179,
+   0.922
+  ],
+  "mean_rawsum": 0.9205000000000001,
+  "single_mean": 0.8227966666666666
+ },
+ "mX_v15_R": {
+  "seeds": [
+   301,
+   330
+  ],
+  "sets_maxnorm": [
+   0.9154,
+   0.9259,
+   0.9223
+  ],
+  "mean_maxnorm": 0.9211999999999999,
+  "sets_rawsum": [
+   0.9167,
+   0.9255,
+   0.9222
+  ],
+  "mean_rawsum": 0.9214666666666668,
+  "single_mean": 0.8204066666666666
+ },
+ "edges_per_net": 1080,
+ "edges_per_ensemble": 10800,
+ "ovr_mV3p_nR_margin_sum_mean": 0.9198833333333333
+}
