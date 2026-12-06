@@ -1,4 +1,4 @@
-"""X-1q (pre-registered 2026-12-03): certified timing robustness, v3.0 (dV3p) vs v1.5 (dfin), digits val, seeds 101-115.
+"""X-1q: certified timing robustness, v3.0 (dV3p) vs v1.5 (dfin), digits val, seeds 101-115.
 Same bound as s5_x1: decision certified at delay error delta if gap > 4*H*delta (H=3 layers). Plus random delay jitter
 (each edge +-delta uniform, clip [2,NMAX], 20 draws) accuracy. Nets retrained with fasthw_q15 exactly as s3d21 (val must match s3d21.jsonl).
 Usage: python v3/x1q.py <cond> <out>"""

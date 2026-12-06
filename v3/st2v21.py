@@ -36,7 +36,7 @@ def _h(env=None, **kw):
 C.update({'H_base': _h(), 'H_cont16': _h(R=16), 'H_gauss_e': _h(dict(GMODE='1')), 'H_gauss_c': _h(dict(GMODE='2')), 'H_edge': _h(rmode=0), 'H_ideal': _h(rmode=2, order=2),
           'H_Q1': _h(Q=1), 'H_Q4': _h(Q=4), 'H_nmax63': _h(nmax=63), 'H_nmax255': _h(nmax=255), 'H_acc3': _h(accw=3), 'H_accF': _h(accw=0),
           'H_sqb2': _h(dict(SQB='2')), 'H_sqb4': _h(dict(SQB='4')), 'H_scap4': _h(dict(SCAP='4')), 'H_scap6': _h(dict(SCAP='6')), 'H_tie': _h(dict(TIE='1'))})
-# V10 (pre-registered 12-06 19:15): sleep jitter KS 3/4, sleep counter saturation 8/10 bits, token accumulator 1/4 bits (base 2 = UA)
+# V10: sleep jitter KS 3/4, sleep counter saturation 8/10 bits, token accumulator 1/4 bits (base 2 = UA)
 C.update({'H_ks3': _h(dict(KS='3')), 'H_ks4': _h(dict(KS='4')), 'H_scap8': _h(dict(SCAP='8')), 'H_scap10': _h(dict(SCAP='10')), 'H_acc1': _h(accw=1), 'H_acc4': _h(accw=4)})
 cond, outp = sys.argv[1], sys.argv[2]; cfg = dict(C[cond]); os.environ.update(cfg.pop('env', {}))
 sys.path.insert(0, '.'); sys.path.insert(0, './v2')

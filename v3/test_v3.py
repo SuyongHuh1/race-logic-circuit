@@ -1,4 +1,4 @@
-"""Stage 7 (v3.0): ONE-TIME test-set evaluation, pre-registered in the doc (12-04 12:20).
+"""Stage 7 (v3.0): ONE-TIME test-set evaluation (12-04 12:20).
 digits: 500 held-out test images, board-verified nets v3.0 dv3s1-5 and v1.5 dfs1-5. MNIST: official 10k test, nets seeds 1-3 & 101-103 for both versions.
 MLP baselines (digits h16, MNIST h6; val-grid hyper-parameters, seeds 100-106)."""
 import sys, os, json, itertools, numpy as np

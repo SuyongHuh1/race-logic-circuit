@@ -1,4 +1,4 @@
-"""Section U (pre-registered 00:12): MNIST config E = 10 small multi-class race nets per ensemble, 3 ensembles; vs MLP 196-6-10 x10."""
+"""Section U: MNIST config E = 10 small multi-class race nets per ensemble, 3 ensembles; vs MLP 196-6-10 x10."""
 import json, copy, warnings, numpy as np
 from multiprocessing import Pool
 from sklearn.neural_network import MLPClassifier

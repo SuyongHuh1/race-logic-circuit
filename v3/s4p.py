@@ -1,5 +1,5 @@
 """Stage 4 physical tap-table simulation (measured tap tables dl_taps.npy, 1 tap ~ 308 ps ~ one v1.5 time unit).
-Usage: python v3/s4p.py <cond> <task> <seed> ; env set per condition below before import. Pre-registered doc (4단계-a)."""
+Usage: python v3/s4p.py <cond> <task> <seed> ; env set per condition below before import."""
 import sys, os, json, copy
 P15 = dict(env=dict(THETA='3', GMAX='1', ACCW='2', KSUB='1', KCAP='1', SIG0='2', SIG1='0.5', TLATE='65', NTAP='64'), km=3, ke=1, fan=5, L=None)
 P14 = dict(env=dict(THETA='2,3', GMAX='3', ACCW='0', KSUB='0', KCAP='99', SIG0='8', SIG1='0.5', TLATE='65', NTAP='64'), km=6, ke=2, fan=6, L=None)

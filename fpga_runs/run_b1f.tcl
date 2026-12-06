@@ -1,4 +1,4 @@
-# B1-F v3.0 physical fault recovery (pre-registered): php1 net (parity3 [12,12,12]) with fault ports, placement SEED 1.
+# B1-F v3.0 physical fault recovery: php1 net (parity3 [12,12,12]) with fault ports, placement SEED 1.
 # per fault set fs (1 dead 10% cells, 2 stuck 10% edges, 3 stuck 20% edges) and jitter seed i: S learn (no fault), A frozen eval with fault, B continue learning with fault, G frozen eval after B, C learn from initial delays with fault.
 set root [file dirname [file normalize [info script]]]
 set qbin "C:/intelFPGA_lite/20.1/quartus/bin64"

@@ -1,4 +1,4 @@
-"""Stage 5 (v3.0 flow, pre-registered 12-04): downstream analyses on the final digits configs.
+"""Stage 5 (v3.0 flow): downstream analyses on the final digits configs.
 cond: dH_base (v3.0) or dfin (v1.5), configs from s3d21.py. Seeds 101-115 unless noted. Validation split only.
 modes:
   r1    : ablations of v3.0 (A1 no jitter, A2 fixed k=5 no sleep, A4 stride order, A5 margin 0, A6 skip, A7 shared rail parents,

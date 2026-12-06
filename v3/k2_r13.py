@@ -1,5 +1,5 @@
 """v2.1 stage 3-d (digits, 3-5): token-rate noise v2.1 vs schedule on the v1.5 digits final; based on s3d.py (v1.5 -> digits): transfer of v1.5 knobs to the D14 digits net ([96,60], out fan-in 12, out theta 4, parents 'all'),
-then leave-one-out ablations back to D14 values. Validation only (seeds 101-115, d.va), 1000 epochs. Pre-registered doc rev55.
+then leave-one-out ablations back to D14 values. Validation only (seeds 101-115, d.va), 1000 epochs.
 Q2 conditions run in 2-tick units: NMAX 63, NMIN 1, EVM 1, margin 3, gray g/2, n_init/2, jitter bits -1 cap 1, accumulator 2 bits.
 Usage: python v3/s3d.py <cond> <out>"""
 import sys, os, json, copy

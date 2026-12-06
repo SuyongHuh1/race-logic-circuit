@@ -1,4 +1,4 @@
-"""V2 (pre-registered 2026-12-06 02:05): stop/validation rules for the v3.0 PHYSICAL rule on measured taps.
+"""V2: stop/validation rules for the v3.0 PHYSICAL rule on measured taps.
 v3.0 physical spec as phys_ref (PHYS_V3/V15/SLEEP, KS 4, SLEND 50, margin chain 6 LCELL, eval tap 1), cap 3000 epochs.
 Measured tap tables (dl_taps.npy, ps). Decision noise sigma (ps, per edge per frame) during training and evaluation.
 All rules are monitored on ONE training trajectory per seed; stop-test evaluations use a copy of the RNG state

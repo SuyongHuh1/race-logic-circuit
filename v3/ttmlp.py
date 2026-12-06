@@ -1,4 +1,4 @@
-"""V10-A4 (pre-registered 2026-12-06 19:15 KST): same-budget MLP on the truth tables. One tanh hidden layer, sigmoid outputs, inputs +-1,
+"""V10-A4: same-budget MLP on the truth tables. One tanh hidden layer, sigmoid outputs, inputs +-1,
 parameters <= the edges of the race net for the same table (h = floor((edges - nout) / (nin + 1 + nout))), full-batch Adam, <= 6,000 epochs,
 stop when every row is right (output > 0.5), Glorot-uniform init seeded by the table seed.
 Usage: python3 v3/ttmlp.py <dev|test> <lr|grid> <out.jsonl>   dev = TSEED 20261203 (+ XOR/parity seeds 0-29); test = test30 set."""

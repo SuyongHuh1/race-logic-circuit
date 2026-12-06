@@ -1,4 +1,4 @@
-"""R11: MNIST one-vs-rest board runs for extra network seeds. Pre-registered 2026-11-30 22:50 (doc section T):
+"""R11: MNIST one-vs-rest board runs for extra network seeds (doc section T):
 seeds 2 and 3, otherwise identical to mn1b (rf 7x7, [96,60], P=8, fan-in 12, theta 4, 500 epochs, 4096 images perm seed 7)."""
 import sys; sys.path.insert(0, ".")  # v3/S7: D14 config via env (V3CELL THETA ORDER SIG1 GMAX NMAX)
 import sys, copy, json, os, shutil, numpy as np, gen_p2, mn_rtl, gen_fpga6, gen_fpga8

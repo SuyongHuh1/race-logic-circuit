@@ -1,4 +1,4 @@
-"""R10 (pre-registered, doc T): error diversity of race nets vs equal-edge MLPs on digits (val)."""
+"""R10 (doc T): error diversity of race nets vs equal-edge MLPs on digits (val)."""
 import json, itertools, copy, warnings, numpy as np
 from sklearn.neural_network import MLPClassifier
 from sklearn.exceptions import ConvergenceWarning

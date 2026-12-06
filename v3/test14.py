@@ -1,4 +1,4 @@
-"""v1.4 final spec, one-time test on NEW test set (seed 20261204, 3x1..6x2 x30). Pre-registered 2026-12-02."""
+"""v1.4 final spec, one-time test on NEW test set (seed 20261204, 3x1..6x2 x30)."""
 import sys, json, math
 sys.path.insert(0, '.'); sys.path.insert(0, 'v2')
 from multiprocessing import Pool

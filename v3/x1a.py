@@ -1,4 +1,4 @@
-"""V10-A1 (pre-registered 2026-12-06 19:15 KST): fill the certified-robustness table: random +-5 (20 draws, rng default_rng([seed, 5]))
+"""V10-A1: fill the certified-robustness table: random +-5 (20 draws, rng default_rng([seed, 5]))
 and path-aligned attack at delta 5, 6, for v3.0 (dH_base) and v1.5 (dfin), digits val, seeds 101-115. Nets retrained as x1v (val must match).
 Usage (repo root): python3 v3/x1a.py <cond> <out.jsonl>"""
 import sys, os, json, copy

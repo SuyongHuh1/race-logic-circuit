@@ -1,4 +1,4 @@
-"""3-3 stage 1: coordinate search on v1.4 (rules pre-registered in plan doc 3-3)."""
+"""3-3 stage 1: coordinate search on v1.4 (rules fixed beforehand)."""
 import json, subprocess, os, sys, hashlib, math
 sys.path.insert(0, 'v3'); from rstat import ci
 from scipy.stats import wilcoxon

@@ -1,5 +1,5 @@
 """Board fault-recovery run (Q section, protocol B) on the digits net d1s1 ([96,60], graded g=4, seed 1).
-Pre-registered before any board result: dead set = 10% of hidden cells, stuck set = 10% of edges,
+Fault sets: dead set = 10% of hidden cells, stuck set = 10% of edges,
 both drawn with numpy default_rng(20261130); E1 = 1000 clean epochs, E2 = 200 warm-restart epochs.
 One bitstream; ISSP source bits: [15] reset, [14] scan shift, [13:12] fsel, [11] ph2, [10] keep."""
 import copy, json, os, shutil, numpy as np, gen_p2, d1rtl, dgray as d

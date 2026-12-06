@@ -1,4 +1,4 @@
-# V10 (pre-registered 2026-12-06 19:15 KST) simulation queue. Repo root.
+# V10 simulation queue. Repo root.
 cd "$(dirname "$0")/.."
 L=v3/v10.log
 for s in 102 103; do (cd nm && python3 nm_board.py sim $s 1024 nb_${s}_ne.npz) >> v3/v10.out 2>&1; done; echo "A5sim $(date +%H:%M)" >> $L

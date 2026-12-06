@@ -1,5 +1,5 @@
 """v2.1 stage 3-m21: token-rate noise v2.1 vs schedule on MNIST final mf; based on Stage 3 MNIST (v1.5 re-optimization): OvR 10 class nets (P8 outputs), 14x14 gray, 4096 train, validation 50000-59999 only.
-Primary metric = hardware RTL judgment: pair-vote, tie -> lowest class index. Pre-registered doc (3단계-m).
+Primary metric = hardware RTL judgment: pair-vote, tie -> lowest class index.
 Usage: python v3/s3m.py <cond> <seed> <out>"""
 import sys, os, json, copy
 Q1 = dict(NMAX='127', NMIN='2', EVM='2', KSUB='0', KCAP='99', ACCW='0')

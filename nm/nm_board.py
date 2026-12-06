@@ -1,4 +1,4 @@
-"""V10-A5 (pre-registered 2026-12-06 19:15 KST): N-MNIST on the board. v3.0 mV3p_nR, E1 code, OvR 10 classes, 500 epochs,
+"""V10-A5: N-MNIST on the board. v3.0 mV3p_nR, E1 code, OvR 10 classes, 500 epochs,
 first 1,024 of the 4,096 training images (board M10K limit). Usage: python3 nm/nm_board.py sim <seed> <NE_T> <out.npz>
 NE_T = 0: no-event rails never fire (simulator as in the paper); NE_T = 1024: they fire at 1,024 ticks (board encoding)."""
 import sys, os

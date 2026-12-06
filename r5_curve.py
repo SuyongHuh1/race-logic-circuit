@@ -1,4 +1,4 @@
-"""R5 recovery curve (pre-registered, doc T): digits seeds 1-5, dead/stuck 10%/20%, val acc every 5 epochs of the 200-epoch repair."""
+"""R5 recovery curve (doc T): digits seeds 1-5, dead/stuck 10%/20%, val acc every 5 epochs of the 200-epoch repair."""
 import json, copy, numpy as np
 from multiprocessing import Pool
 import fault, dgray as d

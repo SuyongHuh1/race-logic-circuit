@@ -1,4 +1,4 @@
-"""R2 (pre-registered, doc section S): MNIST baselines at the race net's budget.
+"""R2 (doc section S): MNIST baselines at the race net's budget.
 Same data as the race OvR net: 14x14, 4-bit levels, train 4096 (perm seed 7), val = train images 50000-59999.
 Hyperparameters chosen on val (mean of 3 seeds); the chosen config is evaluated ONCE on the official test set."""
 import json, itertools, warnings, numpy as np

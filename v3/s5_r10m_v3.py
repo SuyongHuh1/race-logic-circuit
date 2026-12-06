@@ -1,4 +1,4 @@
-"""V7-c (pre-registered 12-06 03:56): s5_r10m.py on the v3.0 board-trained OvR systems (mv3s101-103, board delays = simulator) vs three MLP 196-54-10 (R2 config). Val only."""
+"""V7-c: s5_r10m.py on the v3.0 board-trained OvR systems (mv3s101-103, board delays = simulator) vs three MLP 196-54-10 (R2 config). Val only."""
 import sys; sys.path.insert(0, ".")
 import os; os.environ.update(dict(SIG0='8', SIG1='0.5', THETA='3', NMAX='127', NMIN='2', EVM='2'))   # same as v3/test_v3.py
 import json, itertools, warnings, numpy as np, mnist_size as M

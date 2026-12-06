@@ -1,2 +1,7 @@
 __pycache__/
 *.pyc
+data/
+fpga_runs/*/output_files/
+fpga_runs/*/db/
+fpga_runs/*/incremental_db/
+*.vvp

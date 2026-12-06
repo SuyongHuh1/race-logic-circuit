@@ -1,4 +1,4 @@
-"""P2.5: frozen spec v1.1 on pre-registered random truth tables + dev comparison + ablations."""
+"""P2.5: frozen spec v1.1 on new random truth tables + dev comparison + ablations."""
 import numpy as np, json, math, sys
 from multiprocessing import Pool
 from racesim import task

@@ -1,5 +1,5 @@
 """Fault tolerance on the board digits net ([96,60], g=4, out fan-in 12 theta 4), seeds 1-5.
-Pre-registered fault models (fixed before any result):
+Fault models:
   dead  : hidden cell stuck-late: output fires only at the frame ceiling T_DEAD=1023 cycles, no update, passes no token
           (v2, 2026-11-30; v1 used +2^30 which the RTL frame FSM cannot realise). Output cells excluded (reported separately).
   stuck : edge delay register stuck at a uniform random value in [2,200], updates ignored (token still passes).

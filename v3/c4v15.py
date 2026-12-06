@@ -1,4 +1,4 @@
-"""C4 on v1.5 candidate (stage 2, pre-registered): hardware RNG/order (per-cell xorshift slice SHARED by all inputs + sequential order)
+"""C4 on v1.5 candidate (stage 2): hardware RNG/order (per-cell xorshift slice SHARED by all inputs + sequential order)
 vs ideal control (independent numpy random per input + shuffle every epoch). golden model (exact). One run per call.
 Usage: env (SIG0 SIG1 TLATE GMAX NMAX EVM) python v3/c4v15.py <arm hw|ideal> <task e.g. r6x1_f> <out>"""
 import sys, json, math, os, numpy as np

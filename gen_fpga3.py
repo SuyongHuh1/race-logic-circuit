@@ -1,4 +1,4 @@
-"""Board check for v1.2: new test set 5x1 function #0 (pre-registered, regardless of outcome)."""
+"""Board check for v1.2: new test set 5x1 function #0 (regardless of outcome)."""
 import numpy as np, copy, json, os, shutil
 from golden import GoldenNet
 from fasthw import train_fast

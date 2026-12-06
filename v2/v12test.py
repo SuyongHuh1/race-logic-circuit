@@ -1,4 +1,4 @@
-"""Pre-registered v1.2 test (gen seed 20261130, net seeds 3000+f) + factor separation + v1.1 comparison."""
+"""v1.2 test (gen seed 20261130, net seeds 3000+f) + factor separation + v1.1 comparison."""
 import numpy as np, json, math
 from multiprocessing import Pool
 from golden import GoldenNet

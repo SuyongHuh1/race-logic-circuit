@@ -1,4 +1,4 @@
-"""B2-S (pre-registered 12-04): digits multi-board physical-delay pre-simulation on measured FPGA tap tables (dl_taps.npy), v3.0 digits config (dH_base).
+"""B2-S: digits multi-board physical-delay pre-simulation on measured FPGA tap tables (dl_taps.npy), v3.0 digits config (dH_base).
 Nets: [64,48] (4 boards: L1a | L1b | L2 | OUT), [48,32] (3 boards: L1 | L2 | OUT), reference [80,60] (pin-infeasible, 1-substrate only).
 Conditions per seed (101-105): 'single' = one substrate with measured taps; 'multi' = same + board-boundary wire delay per (source cell, destination board),
 U[2,10] ns fixed (rng 900+seed). Validation accuracy (d.va). usage: b2s.py <net> out"""

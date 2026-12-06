@@ -1,4 +1,4 @@
-"""v1.5 one-time TEST set seed 20261205 base 7000. Pre-registered 12-02 (doc rev54)."""
+"""v1.5 one-time TEST set seed 20261205 base 7000 (doc rev54)."""
 import sys, os, json, math, copy
 sys.path.insert(0, '.'); sys.path.insert(0, 'v2')
 from multiprocessing import Pool

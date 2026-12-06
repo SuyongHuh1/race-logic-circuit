@@ -1,5 +1,5 @@
 #!/bin/bash
-# V7 (pre-registered plan doc 2026-12-06 03:56 KST). Each result wrapped by tools/prov.py.
+# V7. Each result wrapped by tools/prov.py.
 cd "$(dirname "$0")/.."; log(){ echo "$1 $(date +%H:%M)" >> v3/v7.log; }
 P="python3 tools/prov.py"
 $P v3/s5_r10m_v3.out -- bash -c "python3 v3/s5_r10m_v3.py > v3/s5_r10m_v3.out 2>&1"; log jacc

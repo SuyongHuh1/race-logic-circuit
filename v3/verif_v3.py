@@ -1,4 +1,4 @@
-"""V1 (pre-registered 2026-12-06 02:05): v3.0 RTL mutation controls + fire/cause-only sensitivity.
+"""V1: v3.0 RTL mutation controls + fire/cause-only sensitivity.
 Usage (from repo root): python3 v3/verif_v3.py mut   -> v3/verif_v3_mut.jsonl
                         python3 v3/verif_v3.py sens  -> v3/verif_v3_sens.json"""
 import os, sys, json, copy

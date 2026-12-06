@@ -1,4 +1,4 @@
-"""V6 (pre-registered 2026-12-06 02:55): certified-robustness add-ons on v3.0 (dH_base) and v1.5 (dfin), digits val.
+"""V6: certified-robustness add-ons on v3.0 (dH_base) and v1.5 (dfin), digits val.
 (a) input-timing certificate gap > 4*eps; (b) path-aligned attack at delta (as x1_robust); (c) margin 6 vs 0 (v3.0, seeds 101-107).
 Usage (repo root): python3 v3/x1v.py <cond> <margin|-> <out.jsonl>"""
 import sys, os, json, copy

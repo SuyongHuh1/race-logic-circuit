@@ -1,4 +1,4 @@
-"""B3-S (pre-registered 12-04): MNIST one-class physical sizing on measured tap tables, v3.0 MNIST config (mV3p_nR: 14x14 gray, rf5, fan 6, out fan-in 12, out theta 3).
+"""B3-S: MNIST one-class physical sizing on measured tap tables, v3.0 MNIST config (mV3p_nR: 14x14 gray, rf5, fan 6, out fan-in 12, out theta 3).
 Nets: [80,60] P8 (1032 edges), [64,48] P8 (864), [32,16] P4 (384). Classes 0 and 3, seeds 101-102, 4096 train, 10k validation (50000-59999).
 Per run: 'ideal' (linear taps, digital proxy), 'measured' (measured taps, one substrate), 'multi' (measured + board-boundary wire delays U[2,10] ns) for the
 pin-feasible partitions ([64,48]: L1a|L1b|L2|OUT, [32,16]: L1|L2+OUT). Metric: binary one-vs-rest accuracy and balanced accuracy (strict pair majority).

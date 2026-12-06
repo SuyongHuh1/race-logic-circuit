@@ -1,4 +1,4 @@
-"""v1-v1.2 techniques re-checked on v3.0 (pre-registered 12-04 01:05).
+"""v1-v1.2 techniques re-checked on v3.0.
   ensd <cond>      : digits multi-class race nets, seeds 101-107 -> predictions + margins (npz)
   ensm <cond> <s0> <n> : MNIST multi-class race nets (14x14 graded, rf 7, 4096 train, same split as r10_diag) seeds s0..s0+n-1 -> npz
 cond for ensd: s3d21 condition (dH_base = v3.0, dfin = v1.5). cond for ensm: s3m21 condition (mV3p_nR = v3.0, mX_v15_R = v1.5)."""

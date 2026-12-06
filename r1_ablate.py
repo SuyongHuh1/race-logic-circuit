@@ -1,4 +1,4 @@
-"""R1 (pre-registered, doc section S): ablations of the final spec on digits [96,60], g=4, seeds 101-107, val only."""
+"""R1 (doc section S): ablations of the final spec on digits [96,60], g=4, seeds 101-107, val only."""
 import json, sys, copy, numpy as np
 from multiprocessing import Pool
 from sklearn.datasets import load_digits

@@ -1,4 +1,4 @@
-"""Theorem 1 re-check on the v3.0 networks (pre-registered 2026-12-06 01:50).
+"""Theorem 1 re-check on the v3.0 networks.
 
 (a) continuous: per frame every edge gets jitter U(0,1) (ties have probability 0); for every edge e,
     finite difference eps=1e-6 of every output time vs. the latched causal path indicator.

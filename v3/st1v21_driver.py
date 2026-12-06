@@ -1,4 +1,4 @@
-"""3-4 stage 1 (model v2.1 = token-rate noise T2 + token-stall boost TSTALL): coordinate search, rules as 3-3 stage 1 (pre-registered in plan doc 3-5)."""
+"""3-4 stage 1 (model v2.1 = token-rate noise T2 + token-stall boost TSTALL): coordinate search, rules as 3-3 stage 1."""
 import json, subprocess, os, sys, hashlib, math
 sys.path.insert(0, 'v3'); from rstat import ci
 from scipy.stats import wilcoxon

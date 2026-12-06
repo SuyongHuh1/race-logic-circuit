@@ -1,4 +1,4 @@
-"""R10 diagnosis (pre-registered 23:45): digits design replicated on MNIST + error-rate-corrected diversity with bootstrap CIs."""
+"""R10 diagnosis: digits design replicated on MNIST + error-rate-corrected diversity with bootstrap CIs."""
 import json, sys, itertools, copy, warnings, numpy as np
 from multiprocessing import Pool
 from sklearn.neural_network import MLPClassifier

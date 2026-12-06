@@ -1,4 +1,4 @@
-"""MNIST one-vs-rest on ONE board: one bitstream, class k chosen at run time (ISSP source bits 13:10). Pre-registered:
+"""MNIST one-vs-rest on ONE board: one bitstream, class k chosen at run time (ISSP source bits 13:10).
 seed 1, rf 7x7, [96,60], P=8 output pairs (fan-in 12, theta 4), 500 epochs, 4096 training images (perm seed 7), classes 0..9."""
 import copy, json, os, shutil, numpy as np, gen_p2, mn_rtl, gen_fpga6
 from fasthw import train_fast

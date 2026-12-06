@@ -1,4 +1,4 @@
-"""X-1 (pre-registered 02:05): certified timing robustness. Bound: margins move <= 2(H*delta + eps); decision certified if gap > 4(H*delta+eps)."""
+"""X-1: certified timing robustness. Bound: margins move <= 2(H*delta + eps); decision certified if gap > 4(H*delta+eps)."""
 import json, copy, numpy as np
 from multiprocessing import Pool
 import d1rtl, dgray as d

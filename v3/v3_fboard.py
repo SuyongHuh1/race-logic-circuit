@@ -1,4 +1,4 @@
-"""Stage 6 (v3.0) fault-recovery board, pre-registered in the doc: digits net of dv3s1 ([80,60], dH_base v3.0), E1=1000 clean,
+"""Stage 6 (v3.0) fault-recovery board: digits net of dv3s1 ([80,60], dH_base v3.0), E1=1000 clean,
 dead = 10% hidden cells (all inputs +1023, = fasthw_q15 xl), stuck = 10% edges U[2,127], rng default_rng(20261130); E2=200 warm restart.
 ISSP source bits: [15] reset, [14] scan shift, [13:12] fsel, [11] ph2, [10] keep. Env: dH_base + V3CELL=1 ORDER=1 MARGIN=6 V3SLEEP=1 WAKEK=1 SLEEPK=5."""
 import sys; sys.path.insert(0, '.')

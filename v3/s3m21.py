@@ -1,5 +1,5 @@
 """v2.1 stage 3-m21: token-rate noise v2.1 vs schedule on MNIST final mf; based on Stage 3 MNIST (v1.5 re-optimization): OvR 10 class nets (P8 outputs), 14x14 gray, 4096 train, validation 50000-59999 only.
-Primary metric = hardware RTL judgment: pair-vote, tie -> lowest class index. Pre-registered doc (3단계-m).
+Primary metric = hardware RTL judgment: pair-vote, tie -> lowest class index.
 Usage: python v3/s3m.py <cond> <seed> <out>"""
 import sys, os, json, copy
 Q1 = dict(NMAX='127', NMIN='2', EVM='2', KSUB='0', KCAP='99', ACCW='0')
@@ -31,7 +31,7 @@ C.update({'mL': mod(MF, L23), 'mL_g': mod(MF, dict(L23, LOCAL='0'))})
 
 MV = C['mV3p_nR']
 C.update({'mH_acc2': mod(MV, dict(ACCW='2')), 'mH_cell': mod(MV, rmode=1), 'mH_acc2cell': mod(MV, dict(ACCW='2'), rmode=1)})
-C['mH_LF'] = mod(MV, dict(LFREE='1'))  # V7 (pre-registered 12-06 03:56)
+C['mH_LF'] = mod(MV, dict(LFREE='1')) # V7
 C.update({'mxv3_E250': mod(MV, E=250), 'mxv15_E250': mod(C['mX_v15_R'], E=250)})
 cond, seed, outp = sys.argv[1], int(sys.argv[2]), sys.argv[3]; cfg = C[cond]
 os.environ.update(cfg['env'])
