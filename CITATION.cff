@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite the paper below."
+title: "Race-logic circuits that compute their own exact subgradients: code, RTL and results"
+type: software
+authors:
+  - family-names: Huh
+    given-names: Suyong
+    affiliation: Gwangju Institute of Science and Technology (GIST)
+    email: syhuh2003@gm.gist.ac.kr
+repository-code: "https://github.com/SuyongHuh1/race-logic-circuit"
+license: PolyForm-Noncommercial-1.0.0
+version: 1.0.0
+keywords:
+  - race logic
+  - neuromorphic computing
+  - FPGA
+  - on-chip learning
+  - temporal coding
+preferred-citation:
+  type: article
+  title: "Race-logic circuits that compute their own exact subgradients: in-substrate delay learning on FPGA boards and uncalibrated delay lines"
+  authors:
+    - family-names: Huh
+      given-names: Suyong
+      affiliation: Gwangju Institute of Science and Technology (GIST)
+  year: 2026
+  journal: "arXiv"

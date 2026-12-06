@@ -128,4 +128,8 @@ The repository also contains the scripts of earlier development experiments that
 
 ## License
 
-[to be chosen]
+Code, RTL and scripts: PolyForm Noncommercial License 1.0.0 (`LICENSE`). Result files: CC BY-NC 4.0 (`LICENSE-DATA.md`). Research, teaching and other noncommercial use is permitted; commercial use needs separate permission (syhuh2003@gm.gist.ac.kr).
+
+## Citation
+
+Please cite the paper if you use this code or these results (`CITATION.cff`).
