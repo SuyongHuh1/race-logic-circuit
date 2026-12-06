@@ -24,3 +24,4 @@ for f in sys.argv[1:]:
     for k in diff[:5]: print('  DIFF', k, {x: (A[k][x], B[k].get(x)) for x in A[k] if A[k][x] != B[k].get(x)})
     ok &= not diff and not miss and not extra
 print('V11', f'{n_cmp} files compared,', 'MATCH' if ok and n_cmp else 'MISMATCH')
+sys.exit(0 if ok and n_cmp else 1)
