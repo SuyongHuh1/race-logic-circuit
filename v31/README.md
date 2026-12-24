@@ -83,7 +83,7 @@ From `tables/full_table_errors.csv`. "Exact" counts seeds with zero wrong rows.
 - Race runs 500 epochs, v3.1.
 - Integer FA uses the same 4,224 weights, threshold 256 (chosen from the grid in `raw/S11paper/fa_int_full_thrgrid.jsonl`).
 
-On the long carry chain the race net learns the table exactly or nearly exactly, where integer FA of the same size does not. Majority is the race net's weak task (≈0.3% of rows wrong). A fan-in-16 run on MAJ tests whether wider cells close this gap: `raw/S11paper/full_table_vm.jsonl`, rows with `FAN=16`.
+On the long carry chain the race net learns the table exactly or nearly exactly, where integer FA of the same size does not. Majority is the race net's weak task (≈0.3% of rows wrong). Wider cells do not close this gap: with fan-in 16 the same net still gets 180, 185 and 202 rows wrong (seeds 101–103; `raw/S11paper/full_table_vm.jsonl`, rows with `FAN=16`), against 169–205 at fan-in 12.
 
 ## Resources
 

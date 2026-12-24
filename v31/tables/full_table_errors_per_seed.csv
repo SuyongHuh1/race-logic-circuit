@@ -31,6 +31,9 @@ race_5L_fan12,C8,101,0,500
 race_5L_fan12,P6,102,0,106
 race_5L_fan12,P6,103,0,121
 race_5L_fan12,P6,101,0,151
+race_5L_fan16,MAJ,103,185,500
+race_5L_fan16,MAJ,102,180,500
+race_5L_fan16,MAJ,101,202,500
 fa_int_4224_thr256,S7,102,698,500
 fa_int_4224_thr256,S7,103,496,500
 fa_int_4224_thr256,S7,101,1055,500
