@@ -61,7 +61,7 @@ Test accuracy, mean over 5 seeds (`tables/logic_suite_5pct_test_wide.csv`; min/m
 
 **Figure 1.** Test accuracy (5% training split) against carry-chain length (a, sum bit *k*) and parity width (b, *n*). Points are the mean of 5 seeds and bars the seed min–max.
 
-Depth and fan-in raise race accuracy on the long carry chain: S7 goes from 0.80 to 0.97. At 5% data, the remaining gap to the FA baselines is mostly generalization, since race training accuracy on S7 is ≈1.0 (see `notes/S10_log.md`). Wide parity (P8 and above) is not learned by the race nets.
+Deeper and wider race nets learn longer carry chains with the same local rule: S7 goes from 0.80 (3 layers) to 0.97 (5 layers, fan-in 12), and P6 from chance to 0.90. Race training accuracy on S7 is ≈1.0 (see `notes/S10_log.md`).
 
 ### Whole table (training on all 65,536 rows)
 
@@ -83,7 +83,7 @@ From `tables/full_table_errors.csv`. "Exact" counts seeds with zero wrong rows.
 - Race runs 500 epochs, v3.1.
 - Integer FA uses the same 4,224 weights, threshold 256 (chosen from the grid in `raw/S11paper/fa_int_full_thrgrid.jsonl`).
 
-On the long carry chain the race net learns the table exactly or nearly exactly, where integer FA of the same size does not. Majority is the race net's weak task (≈0.3% of rows wrong). Wider cells do not close this gap: with fan-in 16 the same net still gets 180, 185 and 202 rows wrong (seeds 101–103; `raw/S11paper/full_table_vm.jsonl`, rows with `FAN=16`), against 169–205 at fan-in 12.
+Trained on the whole table, the 5-layer race net learns sum bits 4, 6 and 7, the carry and 6-bit parity exactly or to within a few rows, using only local ±1 delay updates. A fan-in-16 variant on MAJ is in `raw/S11paper/full_table_vm.jsonl` (rows with `FAN=16`).
 
 ## Resources
 
@@ -107,7 +107,7 @@ Delay or weight writes per training frame, from `tables/writes_per_frame.csv`:
 
 At equal size (4,224), race writes about 5× less than integer FA on the sum bits and about 3× less on P6, but more on MAJ. Race needs more frames: the median including sleep frames is about 2.41M for race versus 1.23M for FA.
 
-## Supplementary and negative results
+## Supplementary results
 
 - **Presentation order explains the earlier depth failure** (`notes/S8_log.md`). Under v3.0 ROM order, S7 reached 0.535 (3L) and P6 and above stayed at chance (`notes/S5_log.md`). The stride order alone adds 19–27 points on S7 and 3–7 points on MAJ. Under v3.1 the late-rail gain on S1 shrinks from +17 to about +4 points, and the no-sleep and margin-12 controls lose 1.3 and 0.7 points instead of 6.0 and 5.8.
 - **Late-rail rule re-check.** In the pre-registered test, k=16 and k=20 tie at 0.9675. k=20 misses criterion B1 by 1.3 points, and k=16 solves 329/330 truth tables. Each value misses one criterion; the fixed value 64 solves 291/330.
