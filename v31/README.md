@@ -69,9 +69,9 @@ From `tables/full_table_errors.csv`. "Exact" counts seeds with zero wrong rows.
 
 | Task | Race 5L fan-in 12, exact | Race, median errors (range) | Integer FA 4,224, exact | FA, median errors (range) |
 |---|---|---|---|---|
-| S4 | 3/3 | 0 | 8/10 | 0 (0–24) |
-| C8 | 3/3 | 0 | 10/10 | 0 |
-| P6 | 3/3 | 0 | 10/10 | 0 |
+| S4 | 10/10 | 0 | 8/10 | 0 (0–24) |
+| C8 | 9/10 | 0 (0–2) | 10/10 | 0 |
+| P6 | 10/10 | 0 | 10/10 | 0 |
 | MAJ | 0/3 | 188 (169–205) | 10/10 | 0 |
 | S6 | 8/10 | 0 (0–6) | 0/10 | 284 (37–895) |
 | S7 | 4/10 | 5 (0–37) | 0/10 | 602.5 (291–1,737) |
