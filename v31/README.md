@@ -107,6 +107,29 @@ Delay or weight writes per training frame, from `tables/writes_per_frame.csv`:
 
 At equal size (4,224), race writes about 5× less than integer FA on the sum bits and about 3× less on P6, but more on MAJ. Race needs more frames: the median including sleep frames is about 2.41M for race versus 1.23M for FA.
 
+## Paper 1 results re-run under v3.1
+
+Every simulation result of the Paper 1 main text was re-run with `ORDPAD=1` (raw files in `results/raw/S12rerun/`, summaries in `tables/v31_*.csv`). `fasthw_lut.py` (measured-tap trainer) received the same three-line `ORDPAD` patch. Board and physical delay-line runs are still the v3.0 runs and will be repeated on hardware.
+
+| Item | v3.0 | v3.1 | File |
+| --- | --- | --- | --- |
+| Digits validation, exact credit (15 seeds) | 93.72% | 94.04% | `k1_d0.jsonl` |
+| Credit split 1/θ / all contributors, digits | 44.81% / 41.25% | 43.20% / 37.51% | `k1_d4.jsonl`, `k1_d3.jsonl` |
+| Credit split 1/θ / all contributors, MNIST val | 47.52% / 36.24% | 47.47% / 42.07% | `k1_m4.jsonl`, `k1_m3.jsonl` |
+| Truth tables solved, exact / split / all (dev, of 330) | 330 / 132 / 115 | 330 / 133 / 115 | `k1_dev*.jsonl` |
+| ±4-tick window credit, digits | 94.51% | 93.89% | `x_cr2.jsonl` |
+| Ablations, digits | Fig. 2d | `tables/v31_digits_credit_ablations.csv` | `s5v3_r1.jsonl`, `v7_*.jsonl` |
+| Certified at δ = 1 / 3 ticks | 83.3% / 35.0% | 83.8% / 35.4% | `x1q.jsonl` |
+| 30% dead cells: after injection → after relearning | 18.2% → 91.6% | 15.2% → 89.9% | `s5v3_fault.jsonl` |
+| Drift 1 tick/epoch, learning on / frozen | 94.1% / 43.5% | 93.3% / 38.0% | `k2_drift.jsonl` |
+| Delay levels 64 / 32 / 16 / 8 (measured taps) | 92.97 / 91.28 / 80.29 / 45.2% | 92.67 / 90.70 / 76.04 / 33.92% | `k2_phys_v31.jsonl` |
+| Latch window 0.5 / 1 / 2 / 4 ns, cost in points | – / 0.4 / 1.7 / 6.3 | 0.66 / 3.15 / 3.44 / 5.50 | `k2_phys_v31.jsonl` |
+| MNIST scale 6,120 → 69,120 delays (val) | 86.7% → 93.2% | 87.54% → 93.23% | `k3_scale.jsonl` |
+
+Test accuracy mean ± s.d. under v3.1 (`tables/benchmarks_v31_sd.csv`): digits 91.37 ± 1.28% (15), MNIST 90.32 ± 0.56% (6), N-MNIST 80.96 ± 1.30% (6). Whole-table runs now use 10 seeds on every task (`tables/full_table_errors.csv`): race fan-in 12 is exact on S4 10/10, C8 9/10, P6 10/10, S6 8/10, S7 4/10.
+
+Re-run commands (repository root, `ORDPAD=1` in the environment): the Paper 1 commands listed in the root README for K1, Fig. 2d, Fig. 6 and Fig. 4d,e, with output paths under `v31/results/raw/S12rerun/`.
+
 ## Supplementary results
 
 - **Presentation order explains the earlier depth failure** (`notes/S8_log.md`). Under v3.0 ROM order, S7 reached 0.535 (3L) and P6 and above stayed at chance (`notes/S5_log.md`). The stride order alone adds 19–27 points on S7 and 3–7 points on MAJ. Under v3.1 the late-rail gain on S1 shrinks from +17 to about +4 points, and the no-sleep and margin-12 controls lose 1.3 and 0.7 points instead of 6.0 and 5.8.

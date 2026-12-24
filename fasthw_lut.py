@@ -221,6 +221,9 @@ def _train(X, Y, nin, nout, nsrc, ncell, src, fan, theta, dly, xs, outn, ks, epo
 def train_fast(net, X, Y, epochs=1500, kmode=0, rmode=0, order=None, margin=6, reheat=0, eval_every=5, kconst=0, credit=0, W=0, xl=None, frz=None, dly0=None, dead=None, snap_eps=(), lut=None):
     if order is None: order = int(_os.environ.get('ORDER', 0)) if '_os' in globals() else int(__import__('os').environ.get('ORDER', 0))   # v3/S5 default override
     X = np.asarray(X, np.int64); Y = np.asarray(Y, np.int64)
+    if __import__('os').environ.get('ORDPAD') == '1':   # v3.1: RTL stride order, ROM padded cyclically to the next power of two
+        order = 0; n0 = len(X); n2 = 1 << max(0, int(n0 - 1).bit_length())
+        if n2 != n0: rep = np.arange(n2) % n0; X = X[rep]; Y = Y[rep]
     ncell = net.n_cells
     F = max(len(s) for s in net.src)
     src = np.zeros((ncell, F), np.int64); dly = np.zeros((ncell, F), np.int64)

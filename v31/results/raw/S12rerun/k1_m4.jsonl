@@ -1,0 +1,6 @@
+{"c": "mV3p_nR", "seed": 101, "tie_low": 0.4465, "tie_margin": 0.5576, "margin_sum": 0.604, "edges": 10320, "boost": 0.0, "epochs": 500.0, "sframes": 960603.3}
+{"c": "mV3p_nR", "seed": 102, "tie_low": 0.4883, "tie_margin": 0.5841, "margin_sum": 0.6476, "edges": 10320, "boost": 0.0, "epochs": 500.0, "sframes": 942542.0}
+{"c": "mV3p_nR", "seed": 103, "tie_low": 0.4177, "tie_margin": 0.5251, "margin_sum": 0.5846, "edges": 10320, "boost": 0.0, "epochs": 500.0, "sframes": 966438.7}
+{"c": "mV3p_nR", "seed": 104, "tie_low": 0.4627, "tie_margin": 0.5521, "margin_sum": 0.6197, "edges": 10320, "boost": 0.0, "epochs": 500.0, "sframes": 951065.3}
+{"c": "mV3p_nR", "seed": 105, "tie_low": 0.5262, "tie_margin": 0.6047, "margin_sum": 0.6525, "edges": 10320, "boost": 0.0, "epochs": 500.0, "sframes": 951078.0}
+{"c": "mV3p_nR", "seed": 106, "tie_low": 0.5068, "tie_margin": 0.5842, "margin_sum": 0.6372, "edges": 10320, "boost": 0.0, "epochs": 500.0, "sframes": 918515.2}
