@@ -1,0 +1,30 @@
+{
+ "drtp": {
+  "epochs": 100,
+  "lr": 0.03
+ },
+ "drtp7": {
+  "epochs": 100,
+  "thr": 0.3
+ },
+ "fa7": {
+  "epochs": 300,
+  "thr": 0.3
+ },
+ "logreg": {
+  "C": 10.0
+ },
+ "mlp": {
+  "epochs": 100,
+  "lr": 0.01
+ },
+ "stellar": {
+  "epochs": 30,
+  "thr": 0.05
+ },
+ "stellarM": {
+  "epochs": 100,
+  "thr": 0.4
+ },
+ "tree": {}
+}

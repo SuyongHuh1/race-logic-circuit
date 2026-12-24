@@ -5,3 +5,4 @@ fpga_runs/*/output_files/
 fpga_runs/*/db/
 fpga_runs/*/incremental_db/
 *.vvp
+v31/delays/

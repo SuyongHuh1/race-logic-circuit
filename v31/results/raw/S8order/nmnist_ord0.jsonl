@@ -1,0 +1,6 @@
+{"enc": "E1", "seed": 101, "ordpad": 1, "split": "val", "tie_low": 0.8084, "margin_sum": 0.8411, "epochs": 500.0}
+{"enc": "E1", "seed": 102, "ordpad": 1, "split": "val", "tie_low": 0.8279, "margin_sum": 0.8467, "epochs": 500.0}
+{"enc": "E1", "seed": 103, "ordpad": 1, "split": "val", "tie_low": 0.7962, "margin_sum": 0.8267, "epochs": 500.0}
+{"enc": "E1", "seed": 104, "ordpad": 1, "split": "val", "tie_low": 0.813, "margin_sum": 0.8357, "epochs": 500.0}
+{"enc": "E1", "seed": 105, "ordpad": 1, "split": "val", "tie_low": 0.8218, "margin_sum": 0.853, "epochs": 500.0}
+{"enc": "E1", "seed": 106, "ordpad": 1, "split": "val", "tie_low": 0.8296, "margin_sum": 0.8559, "epochs": 500.0}

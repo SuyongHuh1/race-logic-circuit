@@ -1,0 +1,12 @@
+{"enc": "E1", "seed": 101, "ordpad": 1, "split": "test", "ntest": 10000, "tie_low": 0.8086, "margin_sum": 0.8355}
+{"enc": "E1", "seed": 102, "ordpad": 1, "split": "test", "ntest": 10000, "tie_low": 0.8192, "margin_sum": 0.8437}
+{"enc": "E1", "seed": 103, "ordpad": 1, "split": "test", "ntest": 10000, "tie_low": 0.7875, "margin_sum": 0.8129}
+{"enc": "E1", "seed": 104, "ordpad": 1, "split": "test", "ntest": 10000, "tie_low": 0.8057, "margin_sum": 0.8243}
+{"enc": "E1", "seed": 105, "ordpad": 1, "split": "test", "ntest": 10000, "tie_low": 0.8114, "margin_sum": 0.8368}
+{"enc": "E1", "seed": 106, "ordpad": 1, "split": "test", "ntest": 10000, "tie_low": 0.8252, "margin_sum": 0.8505}
+{"enc": "E1", "seed": 101, "ordpad": 0, "split": "test", "ntest": 10000, "tie_low": 0.8126, "margin_sum": 0.8401}
+{"enc": "E1", "seed": 102, "ordpad": 0, "split": "test", "ntest": 10000, "tie_low": 0.8151, "margin_sum": 0.8388}
+{"enc": "E1", "seed": 103, "ordpad": 0, "split": "test", "ntest": 10000, "tie_low": 0.8008, "margin_sum": 0.8225}
+{"enc": "E1", "seed": 104, "ordpad": 0, "split": "test", "ntest": 10000, "tie_low": 0.7956, "margin_sum": 0.8245}
+{"enc": "E1", "seed": 105, "ordpad": 0, "split": "test", "ntest": 10000, "tie_low": 0.8099, "margin_sum": 0.8389}
+{"enc": "E1", "seed": 106, "ordpad": 0, "split": "test", "ntest": 10000, "tie_low": 0.8388, "margin_sum": 0.8586}

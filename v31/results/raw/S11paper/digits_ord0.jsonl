@@ -1,0 +1,15 @@
+{"c": "dH_base", "seed": 101, "ordpad": 1, "val": 0.9340659340659341, "test": 0.922, "ntr": 1024, "nva": 273, "nte": 500, "epochs": 1000}
+{"c": "dH_base", "seed": 102, "ordpad": 1, "val": 0.9304029304029304, "test": 0.904, "ntr": 1024, "nva": 273, "nte": 500, "epochs": 1000}
+{"c": "dH_base", "seed": 104, "ordpad": 1, "val": 0.945054945054945, "test": 0.918, "ntr": 1024, "nva": 273, "nte": 500, "epochs": 1000}
+{"c": "dH_base", "seed": 103, "ordpad": 1, "val": 0.9487179487179487, "test": 0.934, "ntr": 1024, "nva": 273, "nte": 500, "epochs": 1000}
+{"c": "dH_base", "seed": 105, "ordpad": 1, "val": 0.9340659340659341, "test": 0.902, "ntr": 1024, "nva": 273, "nte": 500, "epochs": 1000}
+{"c": "dH_base", "seed": 108, "ordpad": 1, "val": 0.945054945054945, "test": 0.918, "ntr": 1024, "nva": 273, "nte": 500, "epochs": 1000}
+{"c": "dH_base", "seed": 107, "ordpad": 1, "val": 0.9413919413919414, "test": 0.908, "ntr": 1024, "nva": 273, "nte": 500, "epochs": 1000}
+{"c": "dH_base", "seed": 106, "ordpad": 1, "val": 0.9267399267399268, "test": 0.92, "ntr": 1024, "nva": 273, "nte": 500, "epochs": 1000}
+{"c": "dH_base", "seed": 109, "ordpad": 1, "val": 0.9413919413919414, "test": 0.908, "ntr": 1024, "nva": 273, "nte": 500, "epochs": 1000}
+{"c": "dH_base", "seed": 111, "ordpad": 1, "val": 0.9340659340659341, "test": 0.888, "ntr": 1024, "nva": 273, "nte": 500, "epochs": 1000}
+{"c": "dH_base", "seed": 110, "ordpad": 1, "val": 0.9487179487179487, "test": 0.91, "ntr": 1024, "nva": 273, "nte": 500, "epochs": 1000}
+{"c": "dH_base", "seed": 112, "ordpad": 1, "val": 0.9340659340659341, "test": 0.916, "ntr": 1024, "nva": 273, "nte": 500, "epochs": 1000}
+{"c": "dH_base", "seed": 115, "ordpad": 1, "val": 0.945054945054945, "test": 0.93, "ntr": 1024, "nva": 273, "nte": 500, "epochs": 1000}
+{"c": "dH_base", "seed": 113, "ordpad": 1, "val": 0.945054945054945, "test": 0.93, "ntr": 1024, "nva": 273, "nte": 500, "epochs": 1000}
+{"c": "dH_base", "seed": 114, "ordpad": 1, "val": 0.9523809523809523, "test": 0.898, "ntr": 1024, "nva": 273, "nte": 500, "epochs": 1000}

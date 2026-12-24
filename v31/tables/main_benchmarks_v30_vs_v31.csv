@@ -1,0 +1,9 @@
+benchmark,split,n_seeds,v31,v30,diff_pts,ci_lo,ci_hi,seeds_up
+digits (8x8 gray),val,15,0.94042,0.93724,0.31746,-0.43323,1.06815,10.0
+digits (8x8 gray),test,15,0.91373,0.91067,0.30667,-0.48414,1.09748,8.0
+"MNIST (14x14, pair vote)",val,6,0.90943,0.90427,0.51667,-0.18099,1.21432,4.0
+"MNIST (14x14, pair vote)",test,6,0.9032,0.89945,0.375,-0.09356,0.84356,5.0
+N-MNIST E1 (pair vote),val,6,0.81615,0.8166,-0.045,-1.07629,0.98629,3.0
+N-MNIST E1 (pair vote),test,6,0.8096,0.81213,-0.25333,-1.26037,0.7537,3.0
+Truth tables (330: 270 random 3-7 input + XOR + parity-3),dev,330,1.0,1.0,,,,
+Truth tables (330: 270 random 3-7 input + XOR + parity-3),test,330,1.0,1.0,,,,

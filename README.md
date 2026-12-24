@@ -4,6 +4,8 @@ Code, RTL and result files for the paper *Race-logic circuits that compute their
 
 The main model is **v3.0**: a θ-th-arrival race cell, a causal latch (a 4-bit cause index per cell in the digital RTL, one flag per input in the physical cell), ±1 tokens along the causal path, 1-LSB awake jitter, proportional sleep (label replay), last 50 epochs awake, 7-bit delays. **v1.5** is the reference rule used for comparison.
 
+> **v3.1 branch.** The `v31/` folder adds the stride-order (v3.1) rerun, the 8+8-bit depth suite, whole-table runs, integer feedback-alignment baselines and resource counts. See [`v31/README.md`](v31/README.md).
+
 ## Layout
 
 | Path | Contents |

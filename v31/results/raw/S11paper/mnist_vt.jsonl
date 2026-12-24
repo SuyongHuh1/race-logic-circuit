@@ -1,0 +1,12 @@
+{"c": "mV3p_nR", "seed": 101, "ordpad": 1, "val": {"tie_low": 0.9064, "margin_sum": 0.9188}, "test": {"tie_low": 0.9013, "margin_sum": 0.9141}}
+{"c": "mV3p_nR", "seed": 102, "ordpad": 1, "val": {"tie_low": 0.917, "margin_sum": 0.9311}, "test": {"tie_low": 0.9123, "margin_sum": 0.9244}}
+{"c": "mV3p_nR", "seed": 103, "ordpad": 1, "val": {"tie_low": 0.9086, "margin_sum": 0.9206}, "test": {"tie_low": 0.9026, "margin_sum": 0.915}}
+{"c": "mV3p_nR", "seed": 104, "ordpad": 1, "val": {"tie_low": 0.9105, "margin_sum": 0.9247}, "test": {"tie_low": 0.9055, "margin_sum": 0.9206}}
+{"c": "mV3p_nR", "seed": 105, "ordpad": 1, "val": {"tie_low": 0.9092, "margin_sum": 0.921}, "test": {"tie_low": 0.8951, "margin_sum": 0.9077}}
+{"c": "mV3p_nR", "seed": 106, "ordpad": 1, "val": {"tie_low": 0.9049, "margin_sum": 0.9201}, "test": {"tie_low": 0.9024, "margin_sum": 0.9162}}
+{"c": "mV3p_nR", "seed": 101, "ordpad": 0, "val": {"tie_low": 0.9068, "margin_sum": 0.9204}, "test": {"tie_low": 0.9045, "margin_sum": 0.9143}}
+{"c": "mV3p_nR", "seed": 102, "ordpad": 0, "val": {"tie_low": 0.9169, "margin_sum": 0.9298}, "test": {"tie_low": 0.9116, "margin_sum": 0.9216}}
+{"c": "mV3p_nR", "seed": 103, "ordpad": 0, "val": {"tie_low": 0.8942, "margin_sum": 0.9113}, "test": {"tie_low": 0.8946, "margin_sum": 0.9097}}
+{"c": "mV3p_nR", "seed": 104, "ordpad": 0, "val": {"tie_low": 0.9028, "margin_sum": 0.9201}, "test": {"tie_low": 0.8969, "margin_sum": 0.9138}}
+{"c": "mV3p_nR", "seed": 105, "ordpad": 0, "val": {"tie_low": 0.8986, "margin_sum": 0.9165}, "test": {"tie_low": 0.8907, "margin_sum": 0.9063}}
+{"c": "mV3p_nR", "seed": 106, "ordpad": 0, "val": {"tie_low": 0.9063, "margin_sum": 0.9212}, "test": {"tie_low": 0.8984, "margin_sum": 0.9139}}

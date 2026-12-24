@@ -375,6 +375,9 @@ def _train(X, Y, nin, nout, nsrc, ncell, src, fan, theta, dly, xs, xs2, outn, ks
 def train_s2(net, X, Y, epochs, nmode=0, R=1, margin=6, eval_every=5, nseed=0, Q=1, nmax=None, rmode=0, order=0, accw=0, kcap=99):
     """Q = coarser time unit (1 unit = Q ticks): latencies, delay range, init, margins and jitter bits all divided by Q."""
     X = np.asarray(X, np.int64); Y = np.asarray(Y, np.int64)
+    if __import__('os').environ.get('ORDPAD') == '1':   # S8: RTL stride order, ROM padded to a power of two
+        order = 0; n0 = len(X); n2 = 1 << max(0, int(n0 - 1).bit_length())
+        if n2 != n0: rep = np.arange(n2) % n0; X = X[rep]; Y = Y[rep]
     ncell = net.n_cells; F = max(len(s) for s in net.src)
     nmx = N_MAX if nmax is None else nmax
     lo, hi = max(1, int(round(N_MIN / Q))), int(nmx // Q)
