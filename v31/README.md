@@ -142,7 +142,14 @@ The RTL generator already contains the stride address `(st + sd*j) & (N-1)`; v3.
 | Block-RAM path, N = 512 (`v3/v3_memrtl.py`) | 2,222 / 2,222 | sleep-mask mutant: 1,195 frames differ |
 | 11 RTL mutations (`scripts/verif_v31.py mut`, `forced`) | – | all 11 detected (T1–T3, C1–C3, C8 in `mut`; C4–C7 in `forced`) |
 
-Environment: truth tables `V3CELL=1 GMAX=1 NMAX=63 NMIN=1 RSHARED=1 ORDER=0 TLATE=60 MARGIN=3 EVM=1 NW=6 CW=7 AW=2 V3SLEEP=1 WAKEK=1 SLEEPK=4 SLEND=50` (`SLEND=0` for the block-RAM check); digits: the `dH_base` environment of `v3/s3d21.py` plus `V3CELL=1 ORDER=0 MARGIN=6 V3SLEEP=1 WAKEK=1 SLEEPK=5 SLEND=0`. Not repeated: the N-MNIST raw-input check (its comparison script assumes sequential order) and the fault-build check.
+Environment: truth tables `V3CELL=1 GMAX=1 NMAX=63 NMIN=1 RSHARED=1 ORDER=0 TLATE=60 MARGIN=3 EVM=1 NW=6 CW=7 AW=2 V3SLEEP=1 WAKEK=1 SLEEPK=4 SLEND=50` (`SLEND=0` for the block-RAM check); digits: the `dH_base` environment of `v3/s3d21.py` plus `V3CELL=1 ORDER=0 MARGIN=6 V3SLEEP=1 WAKEK=1 SLEEPK=5 SLEND=0`. Two further checks under v3.1:
+
+| Check | Result |
+| --- | --- |
+| Fault build (`v3/v3_faultrtl.py`, `race_cell3f`, N = 512, sleep in both phases): clean → 5 dead cells, clean → 25 stuck edges, warm restarts | 0 of 250 delays differ after every phase; epochs and hit counts equal |
+| N-MNIST raw-input path, block-RAM ROM (`scripts/nm_rtlcheck31.py 20000000 out.json 512`), seed-101 class-3 net, 512 images, one epoch | 512 / 512 frames bit-identical (1,032 delays each) |
+
+Frame k is compared with the simulator trained sequentially on the first k images of the epoch-0 stride sequence (start 58, stride 365). Finding: with 256 images the generator uses the case-statement ROM instead of block RAM, and on that raw-input path the RTL and the simulator differ from the first frame, in stride and in sequential order alike (`nm_rtlcheck31_N256_caseROM.json`, `nm_rtlcheck_N256_caseROM_seq_control.json`). No board uses that path (the N-MNIST boards use 1,024 images on block RAM); it is left as a known limitation of the generator.
 
 ## Supplementary results
 

@@ -1,0 +1,5 @@
+03:48 faultrtl rc=0 478s
+03:49 nm_calib rc=0 515s
+03:49 calib frames=256
+03:49 main maxcyc=8741239
+03:57 nm_main rc=0 504s

@@ -1,0 +1,7 @@
+{"phase": "clean", "rtl_ep": 5, "rtl_hits": 264, "exp_ep": 5, "exp_hits": 264, "delay_mismatch": 0, "TOT": 250, "sleep_frames": 1222}
+{"phase": "dead", "rtl_ep": 3, "rtl_hits": 274, "exp_ep": 3, "exp_hits": 274, "delay_mismatch": 0, "TOT": 250, "sleep_frames": 378}
+{"phase": "clean2", "rtl_ep": 5, "rtl_hits": 264, "exp_ep": 5, "exp_hits": 264, "delay_mismatch": 0, "TOT": 250, "sleep_frames": 1222}
+{"phase": "stuck", "rtl_ep": 3, "rtl_hits": 285, "exp_ep": 3, "exp_hits": 285, "delay_mismatch": 0, "TOT": 250, "sleep_frames": 368}
+delays changed in phase 2 (expected): {'dead': 120, 'stuck': 132} dead [5, 23, 28, 36, 44] n_stuck 25
+
+--- stderr ---
