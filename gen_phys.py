@@ -13,6 +13,7 @@ V14 = os.environ.get('PHYS_V14') == '1' or V15   # v1.4 spec: theta{2,3}, one sh
 GC = 1 if V15 else (3 if V14 else 7)
 KM = int(os.environ.get('PHYS_KM', KM))   # margin chain length (LCELLs)
 KE = int(os.environ.get('PHYS_KE', 2))     # v2: eval-margin tap on the margin chain
+PORD0 = os.environ.get('PHYS_ORDER') == '0'   # v3.1 (12-25): stride pattern order (st + sd*j) & (N-1) also under the v1.4/v1.5 spec
 SLP = os.environ.get('PHYS_SLEEP') == '1'; PKS = int(os.environ.get('PHYS_KS', 4)); PSLEND = int(os.environ.get('PHYS_SLEND', 50))   # v3.0: fixed 1-tap wake jitter + proportional sleep (KS-bit jitter, replay = previous epoch's token frames)
 ACCW = 2 if V15 else 0; KSUB = 1 if V15 else 0; KCAP = 1 if V15 else 99
 FAULT = None   # B1-F: dict(dead=[cells], s1=[edges], s2=[edges]) -> fsel port: 1 dead cells (output blocked, no update, no token), 2/3 stuck edge sets (no update, token passes)
@@ -101,7 +102,7 @@ def gen(name, l1, l2, seed, epochs, ofs_seed=1):
     w("  localparam S_IDLE=0, S_EPOCH=1, S_DROP=2, S_L0=3, S_L1=4, S_WAIT=5, S_DEC=6, S_BWD=7, S_NEXT=8, S_DONE=9;")
     w(f"  reg [3:0] s = S_IDLE; reg [7:0] cnt; reg [12:0] ep; reg [2:0] e5; reg [7:0] j, st, sd, hits; reg ev; reg [31:0] gx; reg [4:0] mask; reg sl; reg [7:0] etok, petok, nsf, sptr;")
     w(f"  reg [{lg(nc+1)}:0] cc; reg [{nin-1}:0] xv; reg [{nout-1}:0] yv; reg [3:0] ez; reg signed [9:0] gv; reg signed [9:0] gc;")
-    w("  wire [7:0] ipat = sl ? sptr : ev ? j : " + ("j;" if V14 else "((st + sd * j) & (N - 1));"))
+    w("  wire [7:0] ipat = sl ? sptr : ev ? j : " + ("j;" if (V14 and not PORD0) else "((st + sd * j) & (N - 1));"))
     w(f"  wire [4:0] jm = sl ? 5'd{(1 << PKS) - 1} : mask;")
     w("  integer q;")
     w("  always @* begin case (cc)")

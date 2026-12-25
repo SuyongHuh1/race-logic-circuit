@@ -1,0 +1,112 @@
+dchk1 TOT 1080 hits 979 val 0.9414 sf 246709
+DCHECK final equal: True 979 979 999 999
+top equal: True
+07:03:53 START ttcheck
+xor0chk 250 5 4 4
+xor1chk 250 10 4 4
+xor2chk 250 35 4 4
+xor3chk 250 10 4 4
+xor4chk 250 5 4 4
+parity30chk 370 50 8 8
+parity31chk 370 35 8 8
+chk_5x1_f0 490 185 32 32
+07:03:59 END ttcheck rc=0
+TTCHECK xor0chk False 4 4 5 5
+TTCHECK xor1chk False 4 4 15 10
+TTCHECK xor2chk False 4 4 35 35
+TTCHECK xor3chk False 4 4 20 10
+TTCHECK xor4chk False 4 4 20 5
+TTCHECK parity30chk False 8 8 25 50
+TTCHECK parity31chk False 8 8 10 35
+TTCHECK chk_5x1_f0 False 32 32 20 185
+07:03:59 START tt
+xor0v31s 250 10 4 4
+xor1v31s 250 10 4 4
+xor2v31s 250 25 4 4
+xor3v31s 250 5 4 4
+xor4v31s 250 5 4 4
+parity30v31s 370 170 8 8
+parity31v31s 370 30 8 8
+v31s_5x1_f0 490 55 32 32
+07:04:02 END tt rc=0
+07:04:02 START d 1 2 3 4 5
+dv31s1 TOT 1080 hits 966 val 0.9414 sf 263190
+dv31s2 TOT 1080 hits 950 val 0.956 sf 273490
+dv31s3 TOT 1080 hits 948 val 0.9487 sf 255981
+dv31s4 TOT 1080 hits 942 val 0.9414 sf 278697
+dv31s5 TOT 1080 hits 935 val 0.9084 sf 291059
+07:04:36 END d 1 2 3 4 5 rc=0
+07:04:36 START f
+dv31f1 TOT 1080 dead 14 stuck 108
+{'clean': {'stop_ep': 999, 'hits': 966, 'val': 0.9413919413919414}, 'dead_phase': {'fsel': 1, 'stop_ep': 199, 'hits': 907, 'val_A': 0.5347985347985348, 'val_B': 0.9267399267399268}, 'stuck_phase': {'fsel': 2, 'stop_ep': 199, 'hits': 907, 'val_A': 0.4725274725274725, 'val_B': 0.9194139194139194}}
+07:04:49 END f rc=0
+07:04:49 START nmsim 101
+=== restart 07:16:01 (tt env fixed, fork start)
+07:16:01 START tt
+xor0v31s 250 5 4 4
+xor1v31s 250 10 4 4
+xor2v31s 250 10 4 4
+xor3v31s 250 25 4 4
+xor4v31s 250 20 4 4
+parity30v31s 370 20 8 8
+parity31v31s 370 10 8 8
+v31s_5x1_f0 490 25 32 32
+07:16:03 END tt rc=0
+07:16:03 START nmsim 101
+seed 101 NE_T 1024 hits [963, 979, 918, 876, 903, 915, 931, 912, 836, 868] sf [94476, 65501, 116794, 147159, 136835, 134779, 103327, 112059, 166589, 148910]
+07:17:06 END nmsim 101 rc=0
+07:17:06 START nm 101
+nmv31s101 TOT 1032
+07:17:08 END nm 101 rc=0
+07:17:08 START nmsim 102
+seed 102 NE_T 1024 hits [974, 986, 901, 902, 916, 919, 977, 900, 848, 877] sf [92699, 53760, 125819, 127112, 141979, 136739, 78962, 124293, 167203, 146594]
+07:18:11 END nmsim 102 rc=0
+07:18:11 START nm 102
+nmv31s102 TOT 1032
+07:18:13 END nm 102 rc=0
+07:18:13 START nmsim 103
+seed 103 NE_T 1024 hits [966, 967, 905, 871, 881, 871, 873, 901, 855, 813] sf [83641, 66133, 126140, 141141, 140298, 150717, 137344, 126243, 184653, 164811]
+07:19:02 END nmsim 103 rc=0
+07:19:02 START nm 103
+nmv31s103 TOT 1032
+07:19:03 END nm 103 rc=0
+07:19:03 START m 101
+mv31s101 TOT 1032
+mv31s101 0 hits 3884 stop 499 sf 211921
+mv31s101 1 hits 3869 stop 499 sf 187920
+mv31s101 2 hits 3688 stop 499 sf 406244
+mv31s101 3 hits 3640 stop 499 sf 410489
+mv31s101 4 hits 3535 stop 499 sf 399853
+mv31s101 5 hits 3478 stop 499 sf 506189
+mv31s101 6 hits 3761 stop 499 sf 298698
+mv31s101 7 hits 3657 stop 499 sf 331259
+mv31s101 8 hits 3532 stop 499 sf 513688
+mv31s101 9 hits 3076 stop 499 sf 572349
+07:21:14 END m 101 rc=0
+07:21:14 START m 102
+mv31s102 TOT 1032
+mv31s102 0 hits 3952 stop 499 sf 173895
+mv31s102 1 hits 3935 stop 499 sf 169885
+mv31s102 2 hits 3673 stop 499 sf 387218
+mv31s102 3 hits 3632 stop 499 sf 400857
+mv31s102 4 hits 3474 stop 499 sf 446666
+mv31s102 5 hits 3560 stop 499 sf 490743
+mv31s102 6 hits 3827 stop 499 sf 254347
+mv31s102 7 hits 3753 stop 499 sf 339355
+mv31s102 8 hits 3467 stop 499 sf 520803
+mv31s102 9 hits 3306 stop 499 sf 559889
+07:22:56 END m 102 rc=0
+07:22:56 START m 103
+mv31s103 TOT 1032
+mv31s103 0 hits 3896 stop 499 sf 197890
+mv31s103 1 hits 3892 stop 499 sf 192058
+mv31s103 2 hits 3627 stop 499 sf 393388
+mv31s103 3 hits 3581 stop 499 sf 435436
+mv31s103 4 hits 3491 stop 499 sf 426004
+mv31s103 5 hits 3450 stop 499 sf 534032
+mv31s103 6 hits 3720 stop 499 sf 328836
+mv31s103 7 hits 3685 stop 499 sf 361229
+mv31s103 8 hits 3501 stop 499 sf 502693
+mv31s103 9 hits 3299 stop 499 sf 550245
+07:24:51 END m 103 rc=0
+07:24:51 ALLDONE

@@ -22,7 +22,7 @@ def build_top(net, X, Y, epochs, tag, eval_every=5, cut=None, klink=0, scan=Fals
         assert all((int(v) - 100000) // 100 == G for v in np.ravel(X))
     nin, nout, nsrc, ncell = net.n_bits_in, net.n_bits_out, net.n_src, net.n_cells
     N = len(X); m = max(1, int(np.log2(N)))
-    HB = max(8, m + 1); YB = max(8, nout); MEM = N > 256
+    HB = max(8, m + 1); YB = max(8, nout); MEM = N > int(_os.environ.get('MEMTH', '256'))   # v3.1: MEMTH=0 forces the block-RAM ROM path (diagnostic)
     build_top.hex = {}
     layer_of = {}
     for L, nodes in enumerate(net.layer_nodes, start=1):
@@ -79,12 +79,15 @@ def build_top(net, X, Y, epochs, tag, eval_every=5, cut=None, klink=0, scan=Fals
     else:
         V.append(f"  function [{XW-1}:0] xrom; input [7:0] i; begin case (i)")
         for i, x in enumerate(X):
-            V.append(f"    {i}: xrom = {XW}'d{xval(x)};")
+            V.append(f"    {i}: xrom = {XW}'h{xval(x):x};")   # v3.1: hex literal (a decimal literal wider than 64 bits is not read correctly by every tool)
         V.append(f"    default: xrom = {XW}'d0; endcase end endfunction")
         V.append(f"  function [{YB-1}:0] yrom; input [7:0] i; begin case (i)")
         for i, y in enumerate(Y):
             V.append(f"    {i}: yrom = {YB}'d{yval(y)};")
         V.append(f"    default: yrom = {YB}'d0; endcase end endfunction")
+        if ovr:   # v3.1 fix: one-vs-rest target bits in the case-ROM path too (as the block-RAM path's rep)
+            V.append(f"  function [{YB-1}:0] yrom_ovr; input [7:0] i; begin yrom_ovr = {{{{{YB - nout}{{1'b0}}}}, {{{nout}{{(yrom(i) == ksel)}}}}}}; end endfunction" if YB > nout
+                     else f"  function [{YB-1}:0] yrom_ovr; input [7:0] i; begin yrom_ovr = {{{nout}{{(yrom(i) == ksel)}}}}; end endfunction")
     # k schedule table as transitions
     ks = [V3_WK] * epochs if V3S else [min(max(k - V15_KSUB, 0), V15_KCAP) for k in k_table(epochs)]
     V.append("  function [4:0] kmask; input [12:0] t; begin")
@@ -169,7 +172,7 @@ def build_top(net, X, Y, epochs, tag, eval_every=5, cut=None, klink=0, scan=Fals
         "    else case (state)",
         "      S_INIT: state <= S_EPOCH;",
         f"      S_EPOCH: begin gx <= gnx; st <= gnx[{m}:0] & (N - 1); sd <= (N > 1) ? ((((gnx >> 8) & (N/2 - 1)) << 1) | 1) : 1; j <= 0; state <= S_FRST;" + (" sl <= 0; etok <= 0; nsf <= (ep < E - %d) ? petok : 0;" % V3_SLE if V3S else "") + " end",
-        ("      S_FRST: begin mask <= kmask(ep); state <= S_FWD; end" if MEM else "      S_FRST: begin xbits <= xrom(idx); ybits <= yrom(idx); mask <= kmask(ep); state <= S_FWD; end").replace("mask <= kmask(ep);", ("mask <= sl ? 5'd%d : kmask(ep);" % ((1 << V3_SK) - 1)) if V3S else "mask <= kmask(ep);"),
+        ("      S_FRST: begin mask <= kmask(ep); state <= S_FWD; end" if MEM else ("      S_FRST: begin xbits <= xrom(idx); ybits <= %s(idx); mask <= kmask(ep); state <= S_FWD; end" % ("yrom_ovr" if ovr else "yrom"))).replace("mask <= kmask(ep);", ("mask <= sl ? 5'd%d : kmask(ep);" % ((1 << V3_SK) - 1)) if V3S else "mask <= kmask(ep);"),
         "      S_FWD: if (&fd) state <= S_DEC;",
         "      S_DEC: begin lcnt <= LMAX; dwell <= 0; state <= S_BWD;" + (" if (!sl && anyviol) etok <= etok + 1;" if V3S else "") + " end",
         "      S_BWD: if (dwell != 0) dwell <= dwell - 1; else if (lcnt == 4'd1) begin",
@@ -187,7 +190,7 @@ def build_top(net, X, Y, epochs, tag, eval_every=5, cut=None, klink=0, scan=Fals
         "          end else begin j <= j + 1; state <= S_FRST; end",
     ]) + [
         "        end else begin lcnt <= lcnt - 4'd1; dwell <= (lcnt == 4'd%d) ? %d : 0; end" % ((cut + 1) if cut is not None else 0, klink),
-        ("      S_EFRST: begin mask <= 5'd0; state <= S_EFWD; end" if MEM else "      S_EFRST: begin xbits <= xrom(e); ybits <= yrom(e); mask <= 5'd0; state <= S_EFWD; end"),
+        ("      S_EFRST: begin mask <= 5'd0; state <= S_EFWD; end" if MEM else ("      S_EFRST: begin xbits <= xrom(e); ybits <= %s(e); mask <= 5'd0; state <= S_EFWD; end" % ("yrom_ovr" if ovr else "yrom"))),
         "      S_EFWD: if (&fd) state <= S_ECHK;",
         "      S_ECHK: begin",
         "          if (e == N - 1) begin",

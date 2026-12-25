@@ -3,6 +3,9 @@ one epoch, RTL stopped at MAXCYC cycles. Frame k of the RTL dump is compared wit
 images of the stride sequence of epoch 0 (same start/stride as the RTL and the simulator). Usage: python nm_rtlcheck31.py MAXCYC OUT"""
 import sys, os, subprocess, copy, json
 os.environ['NE_T'] = '1024'
+for _k, _v in dict(SIG0='8', SIG1='0.5', GMAX='3', THETA='3', NMAX='127', NMIN='2', EVM='2', KSUB='0', KCAP='99', ACCW='0', TOKMODE='4', TOKK='1', TOKMIN='1',
+                   TSTALL='0', ROT='0', SLEEP='3', KS='5', SLEND='50', V3CELL='1', MARGIN='6', V3SLEEP='1', WAKEK='1', SLEEPK='5', ORDER='0').items():
+    os.environ.setdefault(_k, _v)   # board environment (v3/mboards.sh + ORDER=0); without MARGIN/V3SLEEP the RTL and the simulator are built with different settings
 MAXCYC = int(sys.argv[1]); OUT = sys.argv[2]; NIMG = int(sys.argv[3]) if len(sys.argv) > 3 else 256
 _a = list(sys.argv); sys.argv = [sys.argv[0], 'E1', '101', '/dev/null']
 sys.path.insert(0, './nm'); sys.path.insert(0, '.')
