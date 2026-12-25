@@ -125,6 +125,10 @@ Every simulation result of the Paper 1 main text was re-run with `ORDPAD=1` (raw
 | Delay levels 64 / 32 / 16 / 8 (measured taps) | 92.97 / 91.28 / 80.29 / 45.2% | 92.67 / 90.70 / 76.04 / 33.92% | `k2_phys_v31.jsonl` |
 | Latch window 0.5 / 1 / 2 / 4 ns, cost in points | – / 0.4 / 1.7 / 6.3 | 0.66 / 3.15 / 3.44 / 5.50 | `k2_phys_v31.jsonl` |
 | MNIST scale 6,120 → 69,120 delays (val) | 86.7% → 93.2% | 87.54% → 93.23% | `k3_scale.jsonl` |
+| Hardware approximation, truth tables (2,470 runs): integer timing, noise shape, shared noise, RNG, tie policy | 2,470 / 2,470 | 2,470 / 2,470 | `hw3/hw3_{dev,c,n}.jsonl` |
+| Hardware approximation, digits: 4-tick time unit / sleep counter 4 bits / 6 bits / real-valued delays (change, points) | −7.42 / −1.83 / −1.12 / +0.54 | −8.86 / −2.00 / −1.47 / +0.20 | `hw3/hw3_dQ4.jsonl`, `hw3/hw3_dv10.jsonl` |
+| Hardware approximation, MNIST 2-bit accumulator (val) | 87.90% | 88.57% | `hw3/hw3_m.jsonl` |
+| Translation invariance (cut and shifted timing, 3 seeds) | 1,080 / 1,080 delays | 1,080 / 1,080 delays | `hw3/mbv3.out` |
 
 Test accuracy mean ± s.d. under v3.1 (`tables/benchmarks_v31_sd.csv`): digits 91.37 ± 1.28% (15), MNIST 90.32 ± 0.56% (6), N-MNIST 80.96 ± 1.30% (6). Whole-table runs now use 10 seeds on every task (`tables/full_table_errors.csv`): race fan-in 12 is exact on S4 10/10, C8 9/10, P6 10/10, S6 8/10, S7 4/10.
 
