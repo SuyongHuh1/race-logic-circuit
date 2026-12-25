@@ -191,3 +191,8 @@ ORDPAD=1 python3 v31/scripts/tt.py tt.jsonl
 | `results/raw/` | Every jsonl behind the tables, by study: `S5depth` (depth under v3.0), `S8order` (order effect), `S9tree_fa` (tree wiring, integer FA), `S10acc` (accuracy search, whole table), `S11paper` (paper runs), `v30_reference` (v3.0 rows used for comparison). |
 | `tables/`, `figures/` | Tables and figures above. |
 | `notes/` | Working logs for each study (in Korean). |
+
+
+## Boards and physical delay lines under v3.1 (2026-12-25)
+
+All board projects were rebuilt with `scripts/v31_mkboards.py` (stride order, ORDER=0) and run on the DE10-Nano. Every learned delay matched the golden model: truth tables 8/8 configurations (2,480 delays), digits 5 boards (5,400), MNIST 3 boards (30,960), N-MNIST 3 boards (30,960), fault-repair board (1,080 after each phase). MNIST validation from board delays: 90.64%, 91.70%, 90.86%. Physical delay lines (new placements): 84/84 learned, 82/84 frozen-robust; relearning after a placement change faster than from scratch (XOR 2.5 vs 15 epochs, parity-3 5 vs 20; p < 10⁻³); heating left frozen accuracy at 100%. Details: `results/raw/S13boards/board_compare.txt`.

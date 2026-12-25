@@ -6,3 +6,10 @@ dv31s2 1080/1080 ep 999 hits 950/1024, 2 runs identical
 dv31s3 1080/1080 ep 999 hits 948 ; dv31s4 1080/1080 ep 999 hits 942 ; dv31s5 1080/1080 ep 999 hits 935 (2 identical runs each)
 dv31f1 fault repair: dead phase clean ep 999 hits 966, after fault ep 199 hits 907 = expected, delays 1080/1080; stuck phase same, 1080/1080
 nmv31s101 10 classes: delays 10320/10320, ep and hits equal expected for every class
+nmv31s102 10320/10320 ; nmv31s103 10320/10320 (per-class ep and hits equal expected)
+mv31s101 10320/10320 ; mv31s102 10320/10320 ; mv31s103 10320/10320
+MNIST validation accuracy from board delays (v31/scripts/mboard_acc31.py, pair vote, tie -> lowest): 0.9064, 0.9170, 0.9086 (= simulator seeds 101-103, S8order/mnist_ord0.jsonl)
+fault board dv31f1 validation (expected.json): clean 94.14%; 14 dead cells 53.5% -> 92.7%; 108 stuck edges 47.3% -> 91.9% (200 epochs, ~2.66 s)
+Board time: digits ~11.5 s/board; MNIST ~217 s for 10 classes; N-MNIST ~321 s for 10 classes
+Physical (v3.1, new placements): learning 84/84, frozen-robust 82/84; transfer recovery median XOR 2.5 vs scratch 15 (p=5.9e-4), parity-3 5 vs 20 (p=1.0e-4)
+Heating (v3.1): fixed heater ref osc -2.27..-2.36%; local heater near -4.31..-4.38%, far -1.62..-1.68% (diff -2.70%); frozen accuracy 100% at every evaluation; relearn under heat 0-5 epochs
