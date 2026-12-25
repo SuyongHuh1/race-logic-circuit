@@ -1,0 +1,6 @@
+{"cfg": "xor0", "rtl": "v3.0", "frames": 38, "golden_frames": 38, "bad": 0, "first_bad": null, "evals_equal": true, "last_eval": [5, 4], "golden_last": [5, 4]}
+{"cfg": "xor0", "rtl": "mutant sleep mask 7", "frames": 41, "golden_frames": 38, "bad": 28, "first_bad": 10, "evals_equal": true, "last_eval": [5, 4], "golden_last": [5, 4]}
+{"cfg": "parity31", "rtl": "v3.0", "frames": 112, "golden_frames": 112, "bad": 0, "first_bad": null, "evals_equal": true, "last_eval": [10, 8], "golden_last": [10, 8]}
+{"cfg": "parity31", "rtl": "mutant sleep mask 7", "frames": 112, "golden_frames": 112, "bad": 95, "first_bad": 17, "evals_equal": true, "last_eval": [10, 8], "golden_last": [10, 8]}
+
+--- stderr ---

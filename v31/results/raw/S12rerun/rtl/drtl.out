@@ -1,0 +1,3 @@
+{"mut": false, "rtl_frames": 3061, "golden_frames": 3061, "bad": 0, "first_bad": null, "rtl_ev": [[0, 207], [1, 74]], "golden_ev": [[0, 207], [1, 74]]}
+
+--- stderr ---

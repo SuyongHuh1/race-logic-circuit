@@ -130,6 +130,20 @@ Test accuracy mean ± s.d. under v3.1 (`tables/benchmarks_v31_sd.csv`): digits 9
 
 Re-run commands (repository root, `ORDPAD=1` in the environment): the Paper 1 commands listed in the root README for K1, Fig. 2d, Fig. 6 and Fig. 4d,e, with output paths under `v31/results/raw/S12rerun/`.
 
+### RTL under v3.1 (Icarus Verilog 13.0)
+
+The RTL generator already contains the stride address `(st + sd*j) & (N-1)`; v3.1 sets `ORDER=0` (all ROMs here are powers of two, so no padding is needed). Golden model and RTL were compared on every training frame, sleep frames included (`results/raw/S12rerun/rtl/`):
+
+| Check | Frames matched | Mutant control |
+| --- | --- | --- |
+| XOR truth table (`v3/v3_rtlcheck.py`) | 38 / 38 | sleep-mask mutant: 28 frames differ |
+| Parity-3 truth table | 112 / 112 | sleep-mask mutant: 95 frames differ |
+| Digits [80, 60], 2 epochs with sleep (`v3/v3_drtl.py`) | 3,061 / 3,061 | sleep-mask mutant: 1,013 frames differ from frame 2,048 |
+| Block-RAM path, N = 512 (`v3/v3_memrtl.py`) | 2,222 / 2,222 | sleep-mask mutant: 1,195 frames differ |
+| 11 RTL mutations (`scripts/verif_v31.py mut`, `forced`) | – | all 11 detected (T1–T3, C1–C3, C8 in `mut`; C4–C7 in `forced`) |
+
+Environment: truth tables `V3CELL=1 GMAX=1 NMAX=63 NMIN=1 RSHARED=1 ORDER=0 TLATE=60 MARGIN=3 EVM=1 NW=6 CW=7 AW=2 V3SLEEP=1 WAKEK=1 SLEEPK=4 SLEND=50` (`SLEND=0` for the block-RAM check); digits: the `dH_base` environment of `v3/s3d21.py` plus `V3CELL=1 ORDER=0 MARGIN=6 V3SLEEP=1 WAKEK=1 SLEEPK=5 SLEND=0`. Not repeated: the N-MNIST raw-input check (its comparison script assumes sequential order) and the fault-build check.
+
 ## Supplementary results
 
 - **Presentation order explains the earlier depth failure** (`notes/S8_log.md`). Under v3.0 ROM order, S7 reached 0.535 (3L) and P6 and above stayed at chance (`notes/S5_log.md`). The stride order alone adds 19–27 points on S7 and 3–7 points on MAJ. Under v3.1 the late-rail gain on S1 shrinks from +17 to about +4 points, and the no-sleep and margin-12 controls lose 1.3 and 0.7 points instead of 6.0 and 5.8.

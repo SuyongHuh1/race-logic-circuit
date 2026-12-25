@@ -1,0 +1,7 @@
+00:41 tt_rtlcheck rc=0 14s
+00:46 verif_mut rc=0 304s
+01:00 drtl rc=0 1142s
+01:13 verif_forced rc=0 1639s
+01:16 verif_sens rc=0 158s
+01:18 drtl_mutant rc=0 1104s
+01:18 memrtl rc=0 152s

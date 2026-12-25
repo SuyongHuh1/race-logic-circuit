@@ -1,0 +1,4 @@
+{"rtl": "v3.0", "frames": 2222, "golden": 2222, "bad": 0, "first_bad": null, "evals_equal": true}
+{"rtl": "mutant sleep mask", "frames": 2222, "golden": 2222, "bad": 1195, "first_bad": 1027, "evals_equal": false}
+
+--- stderr ---
