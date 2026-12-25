@@ -1,0 +1,5 @@
+# v3.1 boards vs golden expectations (cmp_dump.py / v3/cmp_scan.py), 2026-12-25
+xor0v31s 250/250 ep 5 ; xor1v31s 250/250 ep 10 ; xor2v31s 250/250 ep 10 ; xor3v31s 250/250 ep 25 ; xor4v31s 250/250 ep 20
+parity30v31s 370/370 ep 20 ; parity31v31s 370/370 ep 10 ; v31s_5x1_f0 490/490 ep 25 (32/32 hits); 3 identical runs each
+dv31s1 1080/1080 (scan reversed) ep 999 hits 966/1024, 2 runs identical
+dv31s2 1080/1080 ep 999 hits 950/1024, 2 runs identical
