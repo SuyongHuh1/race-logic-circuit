@@ -3,3 +3,6 @@ xor0v31s 250/250 ep 5 ; xor1v31s 250/250 ep 10 ; xor2v31s 250/250 ep 10 ; xor3v3
 parity30v31s 370/370 ep 20 ; parity31v31s 370/370 ep 10 ; v31s_5x1_f0 490/490 ep 25 (32/32 hits); 3 identical runs each
 dv31s1 1080/1080 (scan reversed) ep 999 hits 966/1024, 2 runs identical
 dv31s2 1080/1080 ep 999 hits 950/1024, 2 runs identical
+dv31s3 1080/1080 ep 999 hits 948 ; dv31s4 1080/1080 ep 999 hits 942 ; dv31s5 1080/1080 ep 999 hits 935 (2 identical runs each)
+dv31f1 fault repair: dead phase clean ep 999 hits 966, after fault ep 199 hits 907 = expected, delays 1080/1080; stuck phase same, 1080/1080
+nmv31s101 10 classes: delays 10320/10320, ep and hits equal expected for every class
